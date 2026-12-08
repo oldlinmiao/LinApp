@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资料 · Lin_web</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-page="spaces" data-root="../">
+  <header class="site-header">
+    <a class="brand" href="../index.html">Lin_web</a>
+    <nav class="nav">
+      <a href="../index.html">首页</a>
+      <a href="index.html" aria-current="page">资料</a>
+      <a href="../works/index.html">展示</a>
+      <a href="../todo/index.html">待定</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>资料区</h1>
+        <p class="lead">每个方块是一个「空间」；点进去放具体的知识条目。</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn ghost" id="btn-settings" type="button">设置</button>
+        <button class="btn primary" id="btn-new" type="button">新建</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input class="input search" id="q" type="search" placeholder="搜索名称、标签、简介" autocomplete="off">
+      <select class="input" id="time" aria-label="按时间筛选">
+        <option value="all">全部时间</option>
+        <option value="7">近 7 天</option>
+        <option value="30">近 30 天</option>
+        <option value="year">今年</option>
+      </select>
+      <select class="input" id="sort" aria-label="排序">
+        <option value="new">最新在前</option>
+        <option value="old">最早在前</option>
+      </select>
+    </div>
+
+    <div class="chips" id="tag-filter"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden></p>
+  </main>
+
+  <footer class="site-footer">
+    <p>数据存在你的 GitHub 仓库里（<code>data/</code>）。没配置令牌时只能浏览。</p>
+  </footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

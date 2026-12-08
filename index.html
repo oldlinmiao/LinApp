@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 站名待定（Q1），暂用仓库名 -->
+  <title>Lin_web</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="home" data-root="./">
+  <header class="site-header">
+    <a class="brand" href="index.html">Lin_web</a>
+    <nav class="nav">
+      <a href="index.html" aria-current="page">首页</a>
+      <a href="knowledge/index.html">资料</a>
+      <a href="works/index.html">展示</a>
+      <a href="todo/index.html">待定</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>我的资料与作品</h1>
+    <p class="lead">从三张卡片进去。资料可以自己建空间、建内容；展示和待定先占位。</p>
+
+    <div class="squares">
+      <a class="square" href="knowledge/index.html">
+        <span class="square-kicker">资料</span>
+        <span class="square-title">学习到的知识</span>
+        <span class="square-desc">按空间整理，支持标签、时间和搜索</span>
+        <span class="square-meta" id="count-spaces">点击进入</span>
+      </a>
+
+      <a class="square" href="works/index.html">
+        <span class="square-kicker">展示</span>
+        <span class="square-title">我做的作品</span>
+        <span class="square-desc">游戏 demo 与其他作品</span>
+        <span class="square-meta">下一轮完善</span>
+      </a>
+
+      <a class="square" href="todo/index.html">
+        <span class="square-kicker">待定</span>
+        <span class="square-title">还没分好区的东西</span>
+        <span class="square-desc">将来加的新区域先放这里</span>
+        <span class="square-meta">空</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>数据存在 GitHub 仓库里；第一次使用请进「资料」页右上角的「设置」配置仓库与令牌。</p>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
