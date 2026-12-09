@@ -339,6 +339,23 @@ function modalHeader(title, subtitle) {
 
 /* ---------- 设置弹窗 ---------- */
 
+/** 没配置仓库时，把「设置」按钮做成显眼的主要按钮，避免点了「新建」才发现要先配置 */
+function syncSettingsButton() {
+  const btn = $('#btn-settings');
+  if (!btn) return;
+  if (hasWriteCfg()) {
+    btn.textContent = '设置';
+    btn.classList.remove('primary');
+    btn.classList.add('ghost');
+    btn.title = 'GitHub 仓库与令牌';
+  } else {
+    btn.textContent = '设置仓库';
+    btn.classList.remove('ghost');
+    btn.classList.add('primary');
+    btn.title = '先配置 GitHub 仓库与令牌，才能新建';
+  }
+}
+
 function openSettings(reason) {
   const cfg = loadCfg() || {};
   const fields = {
@@ -764,9 +781,10 @@ async function initSpacesPage() {
   const state = makeFilterState();
   let spaces = [];
 
+  syncSettingsButton();
   $('#btn-settings').addEventListener('click', () => openSettings(''));
   $('#btn-new').addEventListener('click', () => {
-    if (!hasWriteCfg()) { openSettings('要新建空间，先配置 GitHub 仓库和令牌。'); return; }
+    if (!hasWriteCfg()) { openSettings('新建的空间要写进你的 GitHub 仓库，先填仓库和令牌（只需配置一次）。'); return; }
     openRecordForm('space', null, async (payload) => {
       const record = Object.assign({}, payload, { id: uid(), createdAt: nowISO(), updatedAt: nowISO() });
       const next = spaces.concat(record);
@@ -839,6 +857,7 @@ async function initItemsPage() {
   let items = [];
   let space = null;
 
+  syncSettingsButton();
   $('#btn-settings').addEventListener('click', () => openSettings(''));
 
   try {
@@ -859,7 +878,7 @@ async function initItemsPage() {
   $('#space-intro').textContent = space.intro || '';
 
   $('#btn-new').addEventListener('click', () => {
-    if (!hasWriteCfg()) { openSettings('要新建内容，先配置 GitHub 仓库和令牌。'); return; }
+    if (!hasWriteCfg()) { openSettings('新建的内容要写进你的 GitHub 仓库，先填仓库和令牌（只需配置一次）。'); return; }
     openRecordForm('item', null, async (payload) => {
       const record = Object.assign({}, payload, { id: uid(), createdAt: nowISO(), updatedAt: nowISO() });
       const next = items.concat(record);
