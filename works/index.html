@@ -6,7 +6,7 @@
   <title>展示 · Lin_web</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body data-page="works" data-root="../">
   <header class="site-header">
     <a class="brand" href="../index.html">Lin_web</a>
     <nav class="nav">
@@ -19,8 +19,80 @@
   </header>
 
   <main>
-    <p class="center-note">待开发中……</p>
+    <div class="page-head">
+      <div>
+        <h1>展示</h1>
+        <p class="lead">点开就能在这里玩，不会跳走。</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="展示分类">
+      <button class="tab" type="button" role="tab" id="tab-games"
+              aria-controls="panel-games" aria-selected="true" data-tab="games">
+        游戏<span class="tab-count">2</span>
+      </button>
+      <button class="tab" type="button" role="tab" id="tab-tbd" tabindex="-1"
+              aria-controls="panel-tbd" aria-selected="false" data-tab="tbd">
+        待定
+      </button>
+    </div>
+
+    <section class="tab-panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games">
+      <div class="game-grid">
+        <a class="game-card" href="https://oldlinmiao.github.io/Tape/"
+           target="_blank" rel="noopener noreferrer" data-game
+           data-game-title="磁带回响 · TAPE ECHO"
+           data-game-sub="一盘磁带，让过去的自己替你开门、当梯子">
+          <span class="game-cover cover-tape" aria-hidden="true">
+            <span class="cover-mark">TAPE<small>ECHO</small></span>
+          </span>
+          <span class="game-body">
+            <span class="game-name">磁带回响</span>
+            <span class="game-desc">录下这一刻，让过去的自己替你开门、当梯子。</span>
+            <span class="game-tags">
+              <span class="tag">键盘</span>
+              <span class="tag">解谜</span>
+              <span class="tag">时间回溯</span>
+            </span>
+            <span class="game-cta">开始玩 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+
+        <a class="game-card" href="https://oldlinmiao.github.io/match3-game/"
+           target="_blank" rel="noopener noreferrer" data-game
+           data-game-title="三连消除 · MATCH 3"
+           data-game-sub="60 秒计时三消，看看最高分能到多少">
+          <span class="game-cover cover-match3" aria-hidden="true">
+            <span class="cover-gems">
+              <i></i><i></i><i></i>
+              <i></i><i></i><i></i>
+              <i></i><i></i><i></i>
+            </span>
+            <span class="cover-mark">MATCH<small>3</small></span>
+          </span>
+          <span class="game-body">
+            <span class="game-name">三连消除</span>
+            <span class="game-desc">60 秒内连出三消，分数越高越好。</span>
+            <span class="game-tags">
+              <span class="tag">鼠标</span>
+              <span class="tag">消除</span>
+              <span class="tag">计时</span>
+            </span>
+            <span class="game-cta">开始玩 <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </div>
+      <p class="game-hint">点卡片就在本页试玩，不会跳转页面。</p>
+    </section>
+
+    <section class="tab-panel" id="panel-tbd" role="tabpanel" aria-labelledby="tab-tbd" hidden>
+      <div class="empty">
+        <p>待定 —— 这里留给还没归类的展示内容。</p>
+        <p class="hint">现在只有游戏；以后想加的新东西，先放这里。</p>
+      </div>
+    </section>
   </main>
+
   <script src="../assets/app.js"></script>
 </body>
 </html>

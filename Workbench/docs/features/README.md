@@ -16,7 +16,7 @@
 | — | （备用）AI 资讯时间线 | [feature-timeline.md](feature-timeline.md) | 暂停 |
 | F-17 | 内容「展示方式」：卡片 / 模型榜 / 时间线 | [feature-item-list.md](feature-item-list.md) | 草稿 |
 | F-15 | GitHub 连接设置 | [feature-settings-github.md](feature-settings-github.md) | 草稿 |
-| F-14 | 作品展示区 | 待定（下一轮讨论） | 待定 |
+| F-14、F-19 | 展示区：游戏 / 待定 标签、页内全屏游戏舞台 | [feature-showcase.md](feature-showcase.md) | 草稿 |
 
 ## 怎么新建一份功能文档
 

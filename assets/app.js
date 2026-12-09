@@ -1546,6 +1546,167 @@ async function openScheduleModal() {
   ));
 }
 
+/* ---------- 展示区 ---------- */
+
+/** 展示页：游戏 / 待定 两个标签 */
+function initWorksPage() {
+  bindWorksTabs();
+  bindGameCards();
+}
+
+function bindWorksTabs() {
+  const tabs = [...document.querySelectorAll('.tab[data-tab]')];
+  if (!tabs.length) return;
+
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+
+  function select(index) {
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (panels[i]) panels[i].hidden = !on;
+    });
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft'
+        && event.key !== 'Home' && event.key !== 'End') return;
+      event.preventDefault();
+      let next = i;
+      if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else next = tabs.length - 1;
+      select(next);
+      tabs[next].focus();
+    });
+  });
+
+  const initial = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+  select(initial < 0 ? 0 : initial);
+}
+
+/** 点游戏卡：当前页打开全屏舞台，不跳转 */
+function bindGameCards() {
+  document.querySelectorAll('[data-game]').forEach((card) => {
+    card.addEventListener('click', (event) => {
+      if (event.defaultPrevented) return;
+      // 修饰键或中键点击保留浏览器默认行为（新标签页打开）
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openGameStage(card);
+    });
+  });
+}
+
+let activeStage = null;
+
+function openGameStage(card) {
+  const url = card.getAttribute('href') || card.dataset.gameUrl || '';
+  if (!url) return;
+
+  const title = card.dataset.gameTitle || '游戏';
+  const sub = card.dataset.gameSub || '';
+
+  if (activeStage) activeStage.close(false);
+
+  const frame = h('iframe', {
+    class: 'stage-frame',
+    src: url,
+    title: title,
+    loading: 'eager',
+    allow: 'autoplay; fullscreen; gamepad',
+    allowfullscreen: '',
+    referrerpolicy: 'no-referrer'
+  });
+
+  const loading = h('div', { class: 'stage-loading', role: 'status', text: '正在加载…' });
+  let slowTimer = null;
+
+  frame.addEventListener('load', () => {
+    clearTimeout(slowTimer);
+    loading.classList.add('done');
+    setTimeout(() => loading.remove(), 250);
+  });
+
+  slowTimer = setTimeout(() => {
+    if (loading.isConnected) {
+      loading.textContent = '加载有点慢，可以点右上角「新窗口打开」试试。';
+    }
+  }, 12000);
+
+  const openLink = h('a', {
+    class: 'btn small ghost',
+    href: url,
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    text: '新窗口打开'
+  });
+
+  const stage = h('div', {
+    class: 'stage',
+    role: 'dialog',
+    'aria-modal': 'true',
+    'aria-labelledby': 'stage-title'
+  },
+    h('div', { class: 'stage-panel' },
+      h('header', { class: 'stage-head' },
+        h('div', {},
+          h('h2', { id: 'stage-title', text: title }),
+          sub ? h('p', { class: 'stage-sub', text: sub }) : null
+        ),
+        h('div', { class: 'stage-actions' },
+          openLink,
+          h('button', {
+            class: 'icon-btn',
+            type: 'button',
+            title: '关闭',
+            'aria-label': '关闭游戏',
+            onclick: () => close(true)
+          }, '×')
+        )
+      ),
+      h('div', { class: 'stage-body' }, frame, loading),
+      h('footer', { class: 'stage-foot' },
+        h('span', { text: '按 Esc 关闭；点一下游戏画面再操作键盘。' }),
+        h('span', { text: '游戏由 GitHub Pages 提供' })
+      )
+    )
+  );
+
+  function close(restoreFocus) {
+    if (!activeStage || activeStage.stage !== stage) return;
+    document.removeEventListener('keydown', onKey);
+    clearTimeout(slowTimer);
+    stage.remove();
+    document.body.classList.remove('modal-open');
+    activeStage = null;
+    if (restoreFocus && card.focus) card.focus();
+  }
+
+  function onKey(event) {
+    if (event.key !== 'Escape') return;
+    event.stopPropagation();
+    close(true);
+  }
+
+  stage.addEventListener('mousedown', (event) => {
+    if (event.target === stage) close(true);
+  });
+
+  document.body.append(stage);
+  document.body.classList.add('modal-open');
+  document.addEventListener('keydown', onKey);
+  activeStage = { stage, close, frame };
+
+  // 焦点先落在关闭按钮上，这样 Esc 立刻可用；点进游戏画面后才由 iframe 接管键盘
+  const closeBtn = stage.querySelector('.stage-actions .icon-btn');
+  if (closeBtn) closeBtn.focus();
+}
+
 /* ---------- 启动 ---------- */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1556,4 +1717,5 @@ document.addEventListener('DOMContentLoaded', () => {
   else if (PAGE === 'item') initItemPage();
   else if (PAGE === 'timeline') initTimelinePage();
   else if (PAGE === 'board') initBoardPage();
+  else if (PAGE === 'works') initWorksPage();
 });
