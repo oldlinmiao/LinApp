@@ -29,12 +29,13 @@
 ## 约定
 
 1. **只用相对路径**。每个页面在 `<body data-root="...">` 里写站点根前缀（`./` 或 `../`），脚本据此拼路径。
-2. **不引框架、外部库、CDN 资源、外部字体**；脚本只允许 `assets/app.js` 这一个文件（RULES 第 9 节）。
-3. **用户输入一律用 `textContent` 渲染**，不拼 `innerHTML`。
-4. **数据目录写死在 `app.js` 顶部**：`SITE_DATA = 'data'`、`REPO_DATA = 'data'`。因为站点在仓库根目录，这两个值一致；如果以后换布局，两处一起改，并同步本文档与 [`tech-stack.md`](tech-stack.md)。
-5. **令牌只存浏览器 localStorage**，不进仓库（RULES 第 9 节第 10 条）。
-6. **不写死站名**：站名待定（Q1），目前沿用 `Lin_web`。要改的话，每页 `<title>`、`.brand`、页脚一起改。
-7. **视觉风格未定**：`style.css` 是可用基线，不是最终设计（Q14）。
+2. **顶部导航固定为**：首页 / 资料 / 展示 / 待定 / **设置**。其中「设置」是一个 `<button class="nav-settings" id="nav-settings">`，任何页面都能点开 GitHub 数据设置；没配置过令牌时它会高亮。新增页面必须带同一个导航结构。
+3. **不引框架、外部库、CDN 资源、外部字体**；脚本只允许 `assets/app.js` 这一个文件（RULES 第 9 节）。
+4. **用户输入一律用 `textContent` 渲染**，不拼 `innerHTML`。
+5. **数据目录写死在 `app.js` 顶部**：`SITE_DATA = 'data'`、`REPO_DATA = 'data'`。因为站点在仓库根目录，这两个值一致；如果以后换布局，两处一起改，并同步本文档与 [`tech-stack.md`](tech-stack.md)。
+6. **令牌只存浏览器 localStorage**，不进仓库（RULES 第 9 节第 10 条）。
+7. **不写死站名**：站名待定（Q1），目前沿用 `Lin_web`。要改的话，每页 `<title>`、`.brand`、页脚一起改。
+8. **视觉风格未定**：`style.css` 是可用基线，不是最终设计（Q14）。
 
 ## 新增页面
 

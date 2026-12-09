@@ -339,21 +339,15 @@ function modalHeader(title, subtitle) {
 
 /* ---------- 设置弹窗 ---------- */
 
-/** 没配置仓库时，把「设置」按钮做成显眼的主要按钮，避免点了「新建」才发现要先配置 */
-function syncSettingsButton() {
-  const btn = $('#btn-settings');
+/** 导航上的「设置」：任何页面都能打开 GitHub 数据设置；未配置时高亮提醒 */
+function bindNavSettings() {
+  const btn = $('#nav-settings');
   if (!btn) return;
-  if (hasWriteCfg()) {
-    btn.textContent = '设置';
-    btn.classList.remove('primary');
-    btn.classList.add('ghost');
-    btn.title = 'GitHub 仓库与令牌';
-  } else {
-    btn.textContent = '设置仓库';
-    btn.classList.remove('ghost');
-    btn.classList.add('primary');
-    btn.title = '先配置 GitHub 仓库与令牌，才能新建';
-  }
+  btn.addEventListener('click', () => openSettings(''));
+  btn.classList.toggle('needs-setup', !hasWriteCfg());
+  document.addEventListener('linweb:cfg', () => {
+    btn.classList.toggle('needs-setup', !hasWriteCfg());
+  });
 }
 
 function openSettings(reason) {
@@ -781,8 +775,6 @@ async function initSpacesPage() {
   const state = makeFilterState();
   let spaces = [];
 
-  syncSettingsButton();
-  $('#btn-settings').addEventListener('click', () => openSettings(''));
   $('#btn-new').addEventListener('click', () => {
     if (!hasWriteCfg()) { openSettings('需要配置 GitHub 数据才能进行添加：先填仓库和令牌（只需配置一次）。'); return; }
     openRecordForm('space', null, async (payload) => {
@@ -856,9 +848,6 @@ async function initItemsPage() {
   const state = makeFilterState();
   let items = [];
   let space = null;
-
-  syncSettingsButton();
-  $('#btn-settings').addEventListener('click', () => openSettings(''));
 
   try {
     const spaces = await readSpaces();
@@ -1033,6 +1022,7 @@ async function initItemPage() {
 /* ---------- 启动 ---------- */
 
 document.addEventListener('DOMContentLoaded', () => {
+  bindNavSettings();
   if (PAGE === 'home') initHome();
   else if (PAGE === 'spaces') initSpacesPage();
   else if (PAGE === 'items') initItemsPage();

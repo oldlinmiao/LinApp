@@ -97,6 +97,25 @@ body.modal-open {
   color: var(--text);
 }
 
+.nav-settings {
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.nav-settings:hover {
+  color: var(--text);
+}
+
+.nav-settings.needs-setup {
+  color: var(--accent);
+}
+
 /* ---------- 正文 ---------- */
 
 main {
