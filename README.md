@@ -17,6 +17,7 @@
 | `todo/` | 待定区页面（空页） |
 | `data/` | 运行时数据：空间、内容、上传的封面与文件 |
 | `.nojekyll` | 空文件，让 GitHub Pages 跳过 Jekyll 处理 |
+| `.github/` | GitHub Actions 工作流（每天采集 AI 资讯） |
 | `Workbench/` | 文档（需求、技术、功能、站点约定）与预览脚本 |
 | `WorkInfo/` | 资料区：学习到的原始资料与笔记 |
 

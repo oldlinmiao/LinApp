@@ -181,7 +181,37 @@ py -m http.server 8080 --directory .
 6. **仓库必须公开**（免费 Pages），因此数据文件公开可读。
 7. **测试覆盖有限**：`Workbench/scripts/tests/app.test.js` 用 Node 跑了纯逻辑（筛选/搜索/排序/base64/标签）和数据层（读写、sha、上传、错误翻译）；但浏览器里的点按、弹窗、上传交互仍需人工验证。
 
-## 12. 技术决策记录
+## 12. AI 资讯管线（每日自动）
+
+用途：资料区里「Ai资讯」这个内容，每天自动收集并总结 AI 新闻。详见 [`features/feature-timeline.md`](features/feature-timeline.md)。
+
+```text
+GitHub Actions（cron，每天 4 次）
+   └─ node Workbench/scripts/collect-ai-news.js --item <内容id>
+        ├─ 抓 https://aihot.news/all            → 解析 <article data-item-id> 等
+        ├─ 抓 https://www.deeplearning.ai/the-batch/ → 解析 issue-NNN + 日期
+        ├─ 按北京时区归日、按 id 去重、合并已有数据
+        ├─ 调 AI（OpenAI 兼容 /chat/completions）生成当天总结
+        └─ 写 data/timeline/<内容id>.json
+   └─ git commit & push → Pages 重建 → 页面更新
+```
+
+要点：
+
+| 项 | 说明 |
+| --- | --- |
+| 为什么不在浏览器里跑 | 两个站点都不允许跨域抓取；AI 密钥也不该出现在浏览器 |
+| 解析方式 | 纯正则，无依赖；aihot 的推文类条目没有 `<h3>`，正文在 `<p><a>` 里，已单独处理 |
+| 一次性可抓多少 | aihot 首页只渲染 40 条，翻页接口未接入；靠每天 4 次累积（单日上限 80 条） |
+| AI 接口 | OpenAI 兼容，默认 `https://api.deepseek.com/v1` + `deepseek-chat` |
+| 密钥 | 仓库 Settings → Secrets and variables → Actions → `AI_API_KEY`（RULES 第 9 节第 11 条） |
+| 变量（可选） | `AI_BASE_URL`、`AI_MODEL`、`AI_ITEM_ID` |
+| 没密钥时 | 照常采集、不生成总结（`aiEnabled: false`） |
+| AI 失败时 | 只影响当天总结，数据照写，下次运行重试 |
+| 定时精度 | GitHub 定时任务可能延迟几分钟到几十分钟，属平台行为 |
+| 站点发布 | 仍走「分支 + 根目录」，Actions 只负责采集，不参与站点构建 |
+
+## 13. 技术决策记录
 
 | 日期 | 决策 | 理由 |
 | --- | --- | --- |
@@ -192,3 +222,5 @@ py -m http.server 8080 --directory .
 | 2026-12-08 | 数据与站点同目录发布，封面与文件直接由 Pages 提供 | 省掉额外图床 |
 | 2026-12-08 | 标签多值；创建时间与修改时间都记录，界面显示创建时间 | 用户选择 |
 | 2026-12-08 | 站点文件移到仓库根目录，Pages 用「main 分支 / 根目录」发布，不用 Actions | Pages 只能从根目录或 `/docs` 发布；用户同意把 HTML 移出来，省掉构建配置 |
+| 2026-12-09 | AI 资讯用 GitHub Actions 定时采集，密钥放 Secrets | 浏览器受跨域限制抓不了，密钥也不能放前端 |
+| 2026-12-09 | 时间线挂在「Ai资讯」这一条内容上（`mode: "timeline"`），而不是把整个空间改成时间线 | 空间仍可放别的卡片，扩展更灵活 |

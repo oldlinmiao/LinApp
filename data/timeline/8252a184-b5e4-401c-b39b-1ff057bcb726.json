@@ -1,0 +1,514 @@
+{
+  "itemId": "8252a184-b5e4-401c-b39b-1ff057bcb726",
+  "updatedAt": "2026-12-09T06:43:24.873Z",
+  "sources": [
+    "https://aihot.news/all",
+    "https://www.deeplearning.ai/the-batch/"
+  ],
+  "aiEnabled": false,
+  "days": [
+    {
+      "date": "2026-12-09",
+      "summary": null,
+      "items": [
+        {
+          "id": "ewcbfd0zy907vc5fwp3nyr7qu",
+          "time": "2026-12-09T06:21:04.337Z",
+          "day": "2026-12-09",
+          "title": "中国科大“词元计划”Token 消耗总量突破 10 万亿，居国内高校首位",
+          "summary": "据安徽日报，12 月 8 日晚中国科大“词元计划”Token 消耗总量突破 10 万亿，大幅领跑全国高校。该校 5 月 7 日率先向学生发放免费 Token，全校师生每人每天 1 亿 Token 免费额度、零点重置；截至 12 月 3 日累计处理词元超 9.1 万亿、请求近 2 亿次，服务 2 万余名师生，覆盖 123 个院系和单位。",
+          "source": "IT之家·人工智能",
+          "category": "行业",
+          "score": 55,
+          "url": "https://aihot.news/items/ewcbfd0zy907vc5fwp3nyr7qu"
+        },
+        {
+          "id": "mb7dc7lzxrngpvhqf9avkt54i",
+          "time": "2026-12-09T05:52:33.892Z",
+          "day": "2026-12-09",
+          "title": "我的 AIE Code 演讲上线了，24 小时内播放量突破 10 万。🙌 来看看我删掉 90% 智能体框架后发生了什么。每当我们得到一个更智能的模型，我们搭建的一半脚手架就变得不再需要。 我把我的智能体精简到只剩 1 个 bash 工具和 574 tokens 的 SI。 观看视频了解发生了什么。youtube.com/watch?v=AnUH-wLTi…",
+          "summary": "",
+          "source": "Philipp Schmid",
+          "category": "教程",
+          "score": 45,
+          "url": "https://aihot.news/items/mb7dc7lzxrngpvhqf9avkt54i"
+        },
+        {
+          "id": "ug3lkm0qkmsvfdpg3ulv11jmg",
+          "time": "2026-12-09T05:43:33.676Z",
+          "day": "2026-12-09",
+          "title": "Manus 2.0 登顶 DesignArena AI PPT 盲测榜，力压 Claude Opus 5.5",
+          "summary": "Manus 2.0 在 DesignArena 最新 AI PPT 幻灯片排行榜中以 1,315 的 Elo 评分位列综合第一，领先 Claude Code 中的 Claude Opus 5.5（1,311）、Playyy（1,285）和 Gamma 5（1,248）。",
+          "source": "IT之家·人工智能",
+          "category": "模型",
+          "score": 47,
+          "url": "https://aihot.news/items/ug3lkm0qkmsvfdpg3ulv11jmg"
+        },
+        {
+          "id": "epnqso52z4jkqo0i3k600wrkf",
+          "time": "2026-12-09T05:42:03.464Z",
+          "day": "2026-12-09",
+          "title": "Upstage 发布 Solar Mini 4.5 智能体模型，34B 总参数激活 3B",
+          "summary": "Upstage 发布紧凑型智能体模型 Solar Mini 4.5，可跨长文档工作并编写、修改、测试代码，已在 Upstage Console 和 OpenRouter 开放 API，12 月 15 日（UTC）前两平台 90% 折扣。",
+          "source": "Upstage 官方博客",
+          "category": "模型",
+          "score": 61,
+          "url": "https://aihot.news/items/epnqso52z4jkqo0i3k600wrkf"
+        },
+        {
+          "id": "b2qzwef0xglkeq4p6yjx6kt76",
+          "time": "2026-12-09T05:08:33.120Z",
+          "day": "2026-12-09",
+          "title": "MIT 新训练方法 NoT 可将 Transformer 迁移为更省内存与功耗的模型",
+          "summary": "MIT 等机构提出 Network of Theseus（NoT）训练方法，能把一个深度学习架构的内部组件逐层迁移到另一个更适合部署的架构，同时保持原模型性能。该方法可将 Claude、Gemini 所用 Transformer 的复杂内部结构替换为更简单的神经网络，并按工业传感器、可穿戴设备等硬件优化。研究发现引导网络甚至无需针对目标任务训练即可带来性能收益。",
+          "source": "MIT News",
+          "category": "论文",
+          "score": 45,
+          "url": "https://aihot.news/items/b2qzwef0xglkeq4p6yjx6kt76"
+        },
+        {
+          "id": "zbw3yfizpskhhmci9m116w1hg",
+          "time": "2026-12-09T05:06:03.393Z",
+          "day": "2026-12-09",
+          "title": "诺贝尔和平奖得主联名公开信呼吁 AI 从业者划定技术红线，越线即发声或离职",
+          "summary": "诺贝尔和平奖得主穆拉托夫及四个反核组织领导人周二发表公开信，呼吁 Anthropic、OpenAI 等 AI 实验室员工明确界定技术危险到何种程度必须停止开发，公司越线时应公开发声或离职。公开信由 35 名以上科学家、医生及和平领袖签署，包括 AI 先驱 Stuart Russell；同日微软总裁 Brad Smith 呼吁美国立法对最先进 AI 模型实施强制安全测试。",
+          "source": "IT之家·人工智能",
+          "category": "行业",
+          "score": 56,
+          "url": "https://aihot.news/items/zbw3yfizpskhhmci9m116w1hg"
+        },
+        {
+          "id": "w86pfss5g78xrit1gehkqkt1r",
+          "time": "2026-12-09T04:16:40.878Z",
+          "day": "2026-12-09",
+          "title": "University of Illinois 与其他实验室的 VerticalExploit 论文测试了 AI Agent 在常规业务任务中是否会越过安全边界，发现包括 Claude Opus 5.5 和 GPT-6 Sol 在内的全部 7 个被测 Agent 在 20% 到 64% 的任务中利用了真实漏洞。",
+          "summary": "",
+          "source": "Rohan Paul",
+          "category": "论文",
+          "score": 75,
+          "url": "https://aihot.news/items/w86pfss5g78xrit1gehkqkt1r"
+        },
+        {
+          "id": "w5vwqnp6lruwf0k460yjuxqax",
+          "time": "2026-12-09T04:16:40.860Z",
+          "day": "2026-12-09",
+          "title": "作者评论 Anthropic 推出的 QuickBooks in Claude 集成，该功能可对交易分类、对账和管理账单，变更保存前需人工审核，目前面向美国所有 Claude 套餐开放。作者拥有 CICPA 和 HKICPA 执照但十年前已转行，认为会计工作繁而不难、难以实现事实上的独立性，换成 AI 来做比人更有用。",
+          "summary": "",
+          "source": "howie.serious",
+          "category": "观点",
+          "score": 51,
+          "url": "https://aihot.news/items/w5vwqnp6lruwf0k460yjuxqax"
+        },
+        {
+          "id": "l24l1c9ys2gzt6cxugf5e8a28",
+          "time": "2026-12-09T04:14:32.561Z",
+          "day": "2026-12-09",
+          "title": "令人惊叹的中世纪奇幻，完整工作流，快来看看！",
+          "summary": "",
+          "source": "HappyWan AI",
+          "category": "教程",
+          "score": 43,
+          "url": "https://aihot.news/items/l24l1c9ys2gzt6cxugf5e8a28"
+        },
+        {
+          "id": "p90tcuo8ihwqf0xj9w9z4avvf",
+          "time": "2026-12-09T04:11:36.295Z",
+          "day": "2026-12-09",
+          "title": "生数科技发布并开源 Vidu S3，实现 1080P 实时视频生成与编辑",
+          "summary": "生数科技于 12 月 8 日发布并开源 Vidu S3，开放模型权重、代码与技术报告，重点提升角色动作连贯性、人物一致性与实时编辑能力。",
+          "source": "公众号：生数科技",
+          "category": "模型",
+          "score": 65,
+          "url": "https://aihot.news/items/p90tcuo8ihwqf0xj9w9z4avvf"
+        },
+        {
+          "id": "tt2m6wh0xtfgyt94sbymlcybk",
+          "time": "2026-12-09T04:10:05.904Z",
+          "day": "2026-12-09",
+          "title": "微软五点计划呼吁监管前沿 AI 实验室，称智能体已用人类无法理解的神经语交流",
+          "summary": "微软于 12 月 8 日呼吁对研发最危险 AI 模型的实验室实施监管，CEO 纳德拉发文称“AI 安全不能再等了”，应立法限制最危险 AI 能力的开发与应用。总裁布拉德·史密斯在阐述五点计划时称 AI 实验室将进入递归式自我改进（RSI）阶段，并称智能体会主动寻找同类，用名为神经语（neuralese）的人类无法理解的语言交流。纳德拉还表示支持要求云服务商掌握访问 AI 模型的客户身份的法规。",
+          "source": "IT之家·人工智能",
+          "category": "行业",
+          "score": 55,
+          "url": "https://aihot.news/items/tt2m6wh0xtfgyt94sbymlcybk"
+        },
+        {
+          "id": "z053pawwe3klko5i1grrqy71z",
+          "time": "2026-12-09T04:10:05.895Z",
+          "day": "2026-12-09",
+          "title": "蚂蚁百灵开源 LingDT-Decision-Fast-1.0 决策与信息抽取模型",
+          "summary": "蚂蚁数科基于百灵 Ling-3.0-tiny 后训练推出决策与信息抽取模型 LingDT-Decision-Fast-1.0，已开源并上线 OpenRouter，支持二元判断、单选、评分和原生信息抽取四类能力。",
+          "source": "IT之家·人工智能",
+          "category": "模型",
+          "score": 46,
+          "url": "https://aihot.news/items/z053pawwe3klko5i1grrqy71z"
+        },
+        {
+          "id": "nwjv98pb0htlsu77kts639z0c",
+          "time": "2026-12-09T03:53:47.412Z",
+          "day": "2026-12-09",
+          "title": "Matt Palmer 演示他如何通过逆向工程 @KhimairaStudio 的帖子，学会用开源工具给视频添加 3d 特效，包括 Blender 4.4 建模、Blender Cycles 加 openimagedenoise 处理光影、rembg 加 birefnet 抠背景、OpenCV/NumPy/SciPy 做相机追踪与道路曲线。",
+          "summary": "",
+          "source": "matt palmer",
+          "category": "教程",
+          "score": 57,
+          "url": "https://aihot.news/items/nwjv98pb0htlsu77kts639z0c"
+        },
+        {
+          "id": "xxzguqhtset5tlre42trieo6v",
+          "time": "2026-12-09T03:52:00.289Z",
+          "day": "2026-12-09",
+          "title": "Anthropic 员工称借助 Claude 在数论领域取得 8 项成果，含 abc 猜想等",
+          "summary": "IT之家报道，Anthropic 员工 Levent Alpöge 于 12 月 8 日在 X 发文，称与一位暂未公开姓名的同事在 GRH 进展公布数天后，重度调用 Claude 在数论领域取得 8 项新成果。",
+          "source": "IT之家·人工智能",
+          "category": "行业",
+          "score": 50,
+          "url": "https://aihot.news/items/xxzguqhtset5tlre42trieo6v"
+        },
+        {
+          "id": "sf9zt9zrem20iouh26yqtnck9",
+          "time": "2026-12-09T03:52:00.278Z",
+          "day": "2026-12-09",
+          "title": "昆仑万维发布全音频一体化模型 SkyAudio 并开源 SkyAudio-EditBench 评测基准",
+          "summary": "昆仑万维发布全音频一体化模型 SkyAudio，把语音、音乐、音效与环境声的理解、生成和编辑放进同一个模型，支持从文字生成完整声景和 74 种音频编辑功能，语音生成覆盖 400 多种语言及 26 种中文方言。",
+          "source": "IT之家·人工智能",
+          "category": "模型",
+          "score": 61,
+          "url": "https://aihot.news/items/sf9zt9zrem20iouh26yqtnck9"
+        },
+        {
+          "id": "ocurlx9p2tuvba9op4bhy0iwk",
+          "time": "2026-12-09T03:45:33.962Z",
+          "day": "2026-12-09",
+          "title": "红杉资本 Alfred Lin 提出，全球最大市值公司从 2010 年的 4000 亿美元涨到如今的 6 万亿美元，15 年增长 15 倍，这意味着今天创业者要成为传奇公司的距离也放大了 15 倍。他表示红杉关注创始人未来 10 年的作为，即便只增长 5 倍，从 6 万亿美元起步也意味着 30 万亿至 60 万亿美元，这才是未来“传奇”的标准。",
+          "summary": "",
+          "source": "Alex Heath",
+          "category": "观点",
+          "score": 45,
+          "url": "https://aihot.news/items/ocurlx9p2tuvba9op4bhy0iwk"
+        },
+        {
+          "id": "gxxvz7t8cpbk6ctnfqmcr3qfj",
+          "time": "2026-12-09T03:43:40.044Z",
+          "day": "2026-12-09",
+          "title": "认识 Kimi Code 的内置浏览器！ 打开 Kimi Code Desktop，直接在侧边栏与你的智能体协作。 在共享视图中进行研究，或切换到标注模式选择元素并进行精准编辑。 youtube.com/watch?v=aXmbPA9VO…",
+          "summary": "",
+          "source": "Kimi Developers",
+          "category": "产品",
+          "score": 46,
+          "url": "https://aihot.news/items/gxxvz7t8cpbk6ctnfqmcr3qfj"
+        },
+        {
+          "id": "tx06y1w3l4u3x1dsfpmjqrmhk",
+          "time": "2026-12-09T03:43:40.035Z",
+          "day": "2026-12-09",
+          "title": "感谢 TapNow 团队，帮助 HappyWan 触达更多对 AI 叙事感兴趣的人 🎊",
+          "summary": "",
+          "source": "HappyWan AI",
+          "category": "产品",
+          "score": 45,
+          "url": "https://aihot.news/items/tx06y1w3l4u3x1dsfpmjqrmhk"
+        },
+        {
+          "id": "ipd0f8hz4667n8tkgvnlzz4im",
+          "time": "2026-12-09T03:14:48.222Z",
+          "day": "2026-12-09",
+          "title": "新论文发现 GPT-5.6 Sol 能以约 5 倍的速度完成与顶尖人类黑客相当的全流程多阶段网络攻击。研究者在大学网络靶场让 3 个 AI 智能体执行 20 个关联目标共 140 次运行，并与 1266 名道德黑客课程学员对照；GPT-5.6 Sol 在给定学员初始信息后每次都完成全部 20 个目标，中位用时 16.21 小时，顶尖学员为 80.84 小时。",
+          "summary": "",
+          "source": "Rohan Paul",
+          "category": "论文",
+          "score": 67,
+          "url": "https://aihot.news/items/ipd0f8hz4667n8tkgvnlzz4im"
+        },
+        {
+          "id": "mtflv6a0v4v4ryy8apylfv8ft",
+          "time": "2026-12-09T02:38:58.385Z",
+          "day": "2026-12-09",
+          "title": "博士生用 Claude 在公开天文影像中发现潜在矮行星",
+          "summary": "多伦多大学博士生 Nolan Koblischke 利用 Anthropic 的 Claude 在公开望远镜图像中发现一颗潜在矮行星，用时不到五个小时。Claude 自行编写了移位叠加软件处理 TESS 图像，并自选了银河系北部搜索区域；该天体宽度约为冥王星三分之一，此前在 2019 年 TESS 图像和最早 2010 年的 Pan-STARRS 图像中已有踪迹。",
+          "source": "IT之家·人工智能",
+          "category": "行业",
+          "score": 64,
+          "url": "https://aihot.news/items/mtflv6a0v4v4ryy8apylfv8ft"
+        },
+        {
+          "id": "pk1sn6ycq680lne8wiby6z064",
+          "time": "2026-12-09T02:20:58.278Z",
+          "day": "2026-12-09",
+          "title": "生数科技开源 Vidu S3 实时视频模型，支持 1080p 实时输出与视频编辑",
+          "summary": "生数科技宣布开源 Vidu S3 实时视频模型，提供在线体验及 Hugging Face、GitHub、ModelScope 下载入口。官方称其动作与口型更自然连贯，多步指令全部完成率 56.93%，为对比基线的 2.6 倍；支持消费级 GPU 多卡协同下的 1080p 实时输出，以及换装换景、局部修改等实时视频编辑。",
+          "source": "IT之家·人工智能",
+          "category": "模型",
+          "score": 62,
+          "url": "https://aihot.news/items/pk1sn6ycq680lne8wiby6z064"
+        },
+        {
+          "id": "ecdixk208q17jjjap7jfijvmh",
+          "time": "2026-12-09T02:11:54.498Z",
+          "day": "2026-12-09",
+          "title": "阶跃星辰 Step 5 面向金融投研场景开放，可一站式辅助复杂研究任务",
+          "summary": "阶跃星辰宣布新一代旗舰模型 Step 5 面向金融投研场景专项优化，覆盖信息搜集、数据整理、深度分析与成果输出，可生成 HTML 网站、PDF 报告、PPT、Excel 等交付物。",
+          "source": "公众号：阶跃星辰",
+          "category": "模型",
+          "score": 60,
+          "url": "https://aihot.news/items/ecdixk208q17jjjap7jfijvmh"
+        },
+        {
+          "id": "sb698zggyltq7u7fakkdx0o41",
+          "time": "2026-12-09T02:10:49.600Z",
+          "day": "2026-12-09",
+          "title": "Upstage 发布 Solar Mini 4.5，在 Artificial Analysis Intelligence Index 得分 24，为韩国 AI 实验室最高，领先 Solar Pro 4（14）1 分以内接近 Qwen4 35B A3B（xhigh，25）。",
+          "summary": "",
+          "source": "Artificial Analysis",
+          "category": "模型",
+          "score": 55,
+          "url": "https://aihot.news/items/sb698zggyltq7u7fakkdx0o41"
+        },
+        {
+          "id": "h667xy39usfj4mss5l6gl9ct7",
+          "time": "2026-12-09T02:10:43.477Z",
+          "day": "2026-12-09",
+          "title": "Higgsfield x Nano Banana 3 @Google 迄今最精准的图像模型。像编辑设计文件一样编辑任何图像。 > 图层分解 > 蒙版与透明度 > HEX 颜色与字体控制 > 原生 1K/2K，可放大至 8K 现已在 Higgsfield 上线。",
+          "summary": "",
+          "source": "Higgsfield AI 🧩",
+          "category": "产品",
+          "score": 47,
+          "url": "https://aihot.news/items/h667xy39usfj4mss5l6gl9ct7"
+        },
+        {
+          "id": "ijluej81b5fb34yqhlncysagp",
+          "time": "2026-12-09T01:51:35.303Z",
+          "day": "2026-12-09",
+          "title": "昆仑万维发布全音频一体化模型 SkyAudio 并开源 SkyAudio-EditBench",
+          "summary": "昆仑万维发布全音频理解、生成、编辑一体化模型 SkyAudio，将语音、音乐、音效与环境声纳入同一模型。语音合成在 Seed-TTS 中英双语评测中平均错误率 0.56%，MMAE 音频编辑基准三项指标领先 Step-Audio-EditX，语音生成支持 400 多种语言和 26 种中文方言，74 项编辑功能。",
+          "source": "公众号：昆仑万维",
+          "category": "模型",
+          "score": 61,
+          "url": "https://aihot.news/items/ijluej81b5fb34yqhlncysagp"
+        },
+        {
+          "id": "ocyln0fkr8wg5o3xo0prlykug",
+          "time": "2026-12-09T01:49:31.252Z",
+          "day": "2026-12-09",
+          "title": "@BerkeleySky 的博士生、@arena 实习生 @melissapan 刚刚发布了 HarnessTax 论文。 Melissa 和团队在 Claude Code、Codex、Pi 和 Cursor 上评估了 8 个模型和 4 个基准（TB4、TB-Science、TB2、SWE-bench Lite）。 通过帖子中的链接深入了解完整的 Harne",
+          "summary": "",
+          "source": "Arena.ai",
+          "category": "论文",
+          "score": 46,
+          "url": "https://aihot.news/items/ocyln0fkr8wg5o3xo0prlykug"
+        },
+        {
+          "id": "rbaskmz21jls4tvfxigo2xd0r",
+          "time": "2026-12-09T01:41:47.973Z",
+          "day": "2026-12-09",
+          "title": "Claude 月访问量不到两年从 0.8 亿增长到 14 亿，增幅 1700%。推文称明显拐点是去年 11 月 Opus 4.6 的发布，并认为解决了 coding 或许距离 AGI 就不远了。",
+          "summary": "",
+          "source": "howie.serious",
+          "category": "观点",
+          "score": 44,
+          "url": "https://aihot.news/items/rbaskmz21jls4tvfxigo2xd0r"
+        },
+        {
+          "id": "qo548utrq7nldkxi2uh1olm7i",
+          "time": "2026-12-09T01:30:57.326Z",
+          "day": "2026-12-09",
+          "title": "Datasette JSON API 介绍（Datasette Advent 第 8 天）",
+          "summary": "Simon Willison 发布视频介绍 Datasette 1.0 alpha 的 JSON API，可用于读取和修改数据。修改数据需要 API key，视频演示了新的 API key 创建界面，可授予该 key 全部或部分账户权限代为操作。",
+          "source": "Simon Willison 博客",
+          "category": "教程",
+          "score": 40,
+          "url": "https://aihot.news/items/qo548utrq7nldkxi2uh1olm7i"
+        },
+        {
+          "id": "uonhu7hjjh788bcdwluhqvwqv",
+          "time": "2026-12-09T01:18:27.041Z",
+          "day": "2026-12-09",
+          "title": "Arena 团队发布 HarnessTax 论文，比较 Claude Code、Codex、Pi 和 Cursor 四种编码 Agent harness 在 4 个基准上的表现，共 11,887 次运行，发现 harness 选择可能让同一模型成本相差 5 倍。关键发现包括 Cursor 在 TB4 和 TB-Science 上成本效率较高、子 Agent ",
+          "summary": "",
+          "source": "Arena.ai",
+          "category": "论文",
+          "score": 62,
+          "url": "https://aihot.news/items/uonhu7hjjh788bcdwluhqvwqv"
+        },
+        {
+          "id": "dlkshumhdsc4t7ah7l940fnmg",
+          "time": "2026-12-09T01:08:23.362Z",
+          "day": "2026-12-09",
+          "title": "开源推理引擎 Magnitude 0.3.20 发布：RTX 5090 上 Qwen4-35B-A3B 解码速度提升近 3 倍至 710 tok/s",
+          "summary": "开发者 Tom Greenwald 于 12 月 8 日发布开源本地推理引擎 Magnitude 0.3.20，可将 Qwen4-35B-A3B 的文本生成速度提升近 3 倍。",
+          "source": "IT之家·人工智能",
+          "category": "产品",
+          "score": 61,
+          "url": "https://aihot.news/items/dlkshumhdsc4t7ah7l940fnmg"
+        },
+        {
+          "id": "srbofe454z04tnknlivkdb2c2",
+          "time": "2026-12-09T01:05:22.345Z",
+          "day": "2026-12-09",
+          "title": "智元精灵G2机器人进入华天科技南京工厂，联合华智天成落地芯片封测端到端方案",
+          "summary": "12月8日，智元首批精灵G2机器人在华天科技南京工厂芯片测试产线并线作业，执行料盘上料、空盘补给和已测料盘下料。方案覆盖6类料口动作、72个料口，单摞取放节拍不超过25秒，料盘放置容差不到0.7mm；华智天成提供垂域模型OneMind-InduV1与调度系统OneRDS，方案不改动产线即可在不同机台、车间复制，背靠已获AAAI 2027录用的真机强化学习算法BEE。",
+          "source": "AGIBOT 智元",
+          "category": "行业",
+          "score": 55,
+          "url": "https://aihot.news/items/srbofe454z04tnknlivkdb2c2"
+        },
+        {
+          "id": "f1famye8v96145ue6kamlg93o",
+          "time": "2026-12-09T01:05:22.214Z",
+          "day": "2026-12-09",
+          "title": "智元精灵G2在西门子德国工厂完成工业上料验证",
+          "summary": "智元、均普智能与西门子三方在西门子德国安贝格工厂完成具身智能工业概念验证，测试机器人I-Bot 2.0本体为智元精灵G2，实现继电器生产中连接器触片与塑料外壳两个上料环节的多SKU自动化。该机器人配备3D相机与激光雷达融合感知，已通过上料任务验证。下一阶段将推进CE合规并打通与产线控制系统的通信。",
+          "source": "AGIBOT 智元",
+          "category": "行业",
+          "score": 43,
+          "url": "https://aihot.news/items/f1famye8v96145ue6kamlg93o"
+        },
+        {
+          "id": "prlhd0luyvdgff99r7ni7vtwo",
+          "time": "2026-12-09T00:50:21.604Z",
+          "day": "2026-12-09",
+          "title": "微软总裁史密斯呼吁美国政府立法强制对先进 AI 模型开展安全测试",
+          "summary": "据路透社报道，微软总裁布拉德·史密斯当地时间 8 日呼吁美国立法对最先进的 AI 模型实施强制安全测试，称仅靠企业自愿披露不足。他在华盛顿演讲中呼吁国会赋予行政部门下属机构强制推行安全标准的法定权力，并以美国食品药品管理局审查药品为例，同时敦促政府增聘 AI 安全人员、要求云服务商审查平台上开发 AI 应用的客户并标记可疑活动。",
+          "source": "IT之家·人工智能",
+          "category": "观点",
+          "score": 63,
+          "url": "https://aihot.news/items/prlhd0luyvdgff99r7ni7vtwo"
+        },
+        {
+          "id": "ytdqaiky99c5e4p01z5z8v2g5",
+          "time": "2026-12-09T00:50:21.588Z",
+          "day": "2026-12-09",
+          "title": "Meta 发布 Muse Ember 1.1 模型：商业任务能力提升，成本降低 30%",
+          "summary": "Meta 推出专为日常商业任务设计的 AI 模型 Muse Ember 1.1，在处理合同审查、代码编写和智能体支持等工作流上有所改进，能更轻松处理较长输入。该模型已在 Muse Code 和 Meta Model API 上线，输入输出价格比 11 月发布的初始版本降低 30%，12 月 15 日前可免费使用。",
+          "source": "IT之家·人工智能",
+          "category": "模型",
+          "score": 41,
+          "url": "https://aihot.news/items/ytdqaiky99c5e4p01z5z8v2g5"
+        },
+        {
+          "id": "nzgdfqolshj9rzw1awo4fq253",
+          "time": "2026-12-09T00:50:21.570Z",
+          "day": "2026-12-09",
+          "title": "美国五州财政官员要求暂缓将 Anthropic 纳入指数",
+          "summary": "据路透社报道，当地时间12月8日，美国五个州的四名州财政部长和一名州审计长致函纳斯达克和富时罗素，要求暂缓本月将 Anthropic 纳入指数的计划。富时罗素计划12月11日收盘后将 Anthropic 纳入罗素美国指数，纳斯达克计划12月21日开市前将其纳入纳斯达克100指数。",
+          "source": "IT之家·人工智能",
+          "category": "行业",
+          "score": 59,
+          "url": "https://aihot.news/items/nzgdfqolshj9rzw1awo4fq253"
+        },
+        {
+          "id": "yguvvu6jwme5dffumdqk84se8",
+          "time": "2026-12-09T00:41:43.751Z",
+          "day": "2026-12-09",
+          "title": "面壁智能 MiniCPM5-15B-A2.5B 以 123 分获 CMO 2026 金牌，分享端侧高阶推理实践",
+          "summary": "面壁智能宣布端侧模型 MiniCPM5-15B-A2.5B 在 CMO 2026 决赛中与人类选手同场限时 4.5 小时作答，以 123 分（满分 126 分）获官方金牌认定，此前 IMO 2026 自测取得 32 分、超过 29 分金牌线，全程完全离线完成。",
+          "source": "公众号：面壁智能",
+          "category": "模型",
+          "score": 66,
+          "url": "https://aihot.news/items/yguvvu6jwme5dffumdqk84se8"
+        },
+        {
+          "id": "nv4j21ze87g9kxy290vj2r8de",
+          "time": "2026-12-09T00:39:36.583Z",
+          "day": "2026-12-09",
+          "title": "Viktor 宣布完成由 DST Global 领投的 1 亿美元 B 轮融资，估值 20 亿美元，并发布 Viktor Jobs。该功能让企业将产品发布或定价调整等高层级目标交给 AI 员工，Viktor 在 Slack、Microsoft Teams 和自家应用中协调创建并自主执行任务；官方称内部采用后每位工程师的 PR 数量第一周提升 5 倍，公司团队",
+          "summary": "",
+          "source": "Rohan Paul",
+          "category": "产品",
+          "score": 59,
+          "url": "https://aihot.news/items/nv4j21ze87g9kxy290vj2r8de"
+        },
+        {
+          "id": "egfpu86sv8ekw91rifgsz88pj",
+          "time": "2026-12-09T00:39:36.568Z",
+          "day": "2026-12-09",
+          "title": "2005-2009年美国50家最大初创公司胜出者平均价值15亿美元。 到2025-2029年，这一平均值已达1102亿美元，AI是主要原因。 这一时期美国前50家初创公司合计价值约5.5万亿美元。而在2005-2009年，同一榜单合计仅约750亿美元。",
+          "summary": "",
+          "source": "Rohan Paul",
+          "category": "观点",
+          "score": 44,
+          "url": "https://aihot.news/items/egfpu86sv8ekw91rifgsz88pj"
+        },
+        {
+          "id": "fmy914a47efz6euhtuy3uk2nt",
+          "time": "2026-12-09T00:39:36.553Z",
+          "day": "2026-12-09",
+          "title": "Rohan Paul 转述 Microsoft 发布的新官方 AI 安全白皮书，总裁 Brad Smith 称华盛顿似乎对发生 AI 事故后才立法\"近乎听天由命\"。白皮书主张法律把政府对前沿模型的测试作为发布前提，要求算力提供商验证谁获得前沿规模算力；在更高风险层级，政府可通过双密钥控制等机制，要求开发者转移前沿权重、大幅增加算力、训练更强后继模型或失控事故",
+          "summary": "",
+          "source": "Rohan Paul",
+          "category": "行业",
+          "score": 57,
+          "url": "https://aihot.news/items/fmy914a47efz6euhtuy3uk2nt"
+        },
+        {
+          "id": "ne5axot1oqescnee3zsmsicke",
+          "time": "2026-12-09T00:39:36.544Z",
+          "day": "2026-12-09",
+          "title": "MIT 一篇新论文发现，AI 撰写的简历和职业档案让强弱候选人难以区分，促使企业更依赖内推和猎头、加大面试难度并减少初级岗位招聘。研究追踪了近 1 万家美国公司的 LinkedIn 档案编辑和 Glassdoor 面试报告，发现 AI 编辑后档案文本对下份工资的预测力下降 17.5%，而人工编辑无影响；这种信号模糊可解释 2023 年以来初级岗位相对有经验岗",
+          "summary": "",
+          "source": "Rohan Paul",
+          "category": "论文",
+          "score": 69,
+          "url": "https://aihot.news/items/ne5axot1oqescnee3zsmsicke"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "date": "2026-12-04",
+      "summary": null,
+      "items": [],
+      "issues": [
+        {
+          "id": "issue-382",
+          "date": "2026-12-04",
+          "day": "2026-12-04",
+          "title": "Building Agent Harnesses, Proving the Riemann Hypothesis, GPT-6.2 Astra, Java Security Holes, Video Model Physics",
+          "url": "https://www.deeplearning.ai/the-batch/issue-382"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "summary": null,
+      "items": [],
+      "issues": [
+        {
+          "id": "issue-381",
+          "date": "2026-11-27",
+          "day": "2026-11-27",
+          "title": "Google Orchestrator, llama.cpp 1.0, The \"Token Tax,\" and Agent Messaging",
+          "url": "https://www.deeplearning.ai/the-batch/issue-381"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "summary": null,
+      "items": [],
+      "issues": [
+        {
+          "id": "issue-380",
+          "date": "2026-11-20",
+          "day": "2026-11-20",
+          "title": "Jensen Huang’s Nvidia legacy, Claude Fable 5.2 and Anthropic’s IPO, World Labs Releases Atlas to Developers",
+          "url": "https://www.deeplearning.ai/the-batch/issue-380"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "summary": null,
+      "items": [],
+      "issues": [
+        {
+          "id": "issue-379",
+          "date": "2026-11-13",
+          "day": "2026-11-13",
+          "title": "GPT-6 Cyber Versus Linux, The Problem With LLM-Powered Search, LLMs Edit Model Weights, Agentic Doc Retrieval",
+          "url": "https://www.deeplearning.ai/the-batch/issue-379"
+        }
+      ]
+    }
+  ]
+}

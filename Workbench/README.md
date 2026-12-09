@@ -14,6 +14,7 @@
 | [`docs/features/`](docs/features/README.md) | 每个功能一份文档（含模板与索引） | 草稿 |
 | [`scripts/preview.ps1`](scripts/preview.ps1) | 本地预览：起一个静态服务器 | 已确认 |
 | [`scripts/serve.js`](scripts/serve.js) | 预览用的极简静态服务器（无依赖） | 已确认 |
+| [`scripts/collect-ai-news.js`](scripts/collect-ai-news.js) | 采集 aihot 与 The Batch，按天聚合、调用 AI 总结，写 `data/timeline/` | 已确认 |
 | [`scripts/tests/app.test.js`](scripts/tests/app.test.js) | 前端单测：纯逻辑 + GitHub 数据层（`node` 直接跑） | 已确认 |
 
 ## 计划中（尚未创建）

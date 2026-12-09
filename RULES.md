@@ -25,6 +25,7 @@
 1. 根目录**只允许**放三类东西：
    - 索引与规则：`README.md`、`RULES.md`
    - **要发布的站点文件**：`index.html`、`assets/`、`knowledge/`、`works/`、`todo/`、`data/`、`.nojekyll`
+   - **自动化配置**：`.github/`（仅工作流文件，由用户同意后创建）
    - 资料与文档目录：`Workbench/`、`WorkInfo/`
 
    新增任何根级文件或文件夹，必须先问用户，并写进本节。
@@ -98,6 +99,7 @@
 8. 站点可以用**原生 JavaScript**，但禁止引入框架、外部库、CDN 资源、构建步骤；脚本统一放 `assets/`，用相对路径引用。
 9. 用户输入的内容一律用 `textContent` 渲染，不拼接 `innerHTML`（防止内容里的 HTML 被执行）。
 10. GitHub 令牌只能存在浏览器 localStorage 里，绝不写进仓库、代码、文档、截图或提交信息。
+11. AI 接口密钥（如 `AI_API_KEY`）只能放在 GitHub 仓库的 Secrets 里，同样绝不写进仓库、代码、文档、截图或提交信息。
 
 ## 10. 规则变更记录
 
@@ -107,3 +109,4 @@
 | 2026-12-08 | 补充：站点内部页面目录由 `site/README.md` 统一索引；公开站点禁放隐私内容；站点不引入脚本与外部依赖 | 技术方案定为「纯 HTML + CSS，零依赖」，站点定为公开 |
 | 2026-12-08 | 修改第 9 节第 8 条：允许原生 JavaScript，仍禁框架/外部库/CDN/构建步骤；新增第 9、10 条（内容用 textContent 渲染、令牌不入库） | 用户要求新建/编辑/筛选/搜索/删除等交互，纯 HTML+CSS 无法实现，经确认允许原生 JS |
 | 2026-12-08 | 修改第 3 节：站点文件（`index.html`、`assets/`、`knowledge/`、`works/`、`todo/`、`data/`）移到仓库根目录；根目录白名单随之扩大 | GitHub Pages 只能从仓库根目录或 `/docs` 发布，用户同意把 HTML 移出来 |
+| 2026-12-09 | 根目录白名单加入 `.github/`（仅工作流文件）；新增第 9 节第 11 条（AI 密钥只能用 Secrets） | 用户同意用 GitHub Actions 每天采集 AI 资讯并生成总结 |

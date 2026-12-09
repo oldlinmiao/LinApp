@@ -459,6 +459,11 @@ function openRecordForm(level, record, onSubmit) {
   inputIntro.value = record ? record.intro || '' : '';
   const inputTags = h('input', { class: 'input', type: 'text', value: record ? (record.tags || []).join('，') : '', placeholder: '多个标签用逗号分隔', maxlength: '200' });
   const inputUrl = isItem ? h('input', { class: 'input', type: 'url', value: record ? record.url || '' : '', placeholder: 'https://', maxlength: '500' }) : null;
+  const inputMode = isItem ? h('select', { class: 'input' },
+    h('option', { value: 'cards', text: '卡片（默认）' }),
+    h('option', { value: 'timeline', text: '时间线（用于每天更新的资讯）' })
+  ) : null;
+  if (inputMode) inputMode.value = record && record.mode === 'timeline' ? 'timeline' : 'cards';
 
   const coverPreview = h('img', { class: 'preview-img', alt: '封面预览' });
   const coverEmpty = h('div', { class: 'preview-empty', text: '未选封面' });
@@ -571,6 +576,7 @@ function openRecordForm(level, record, onSubmit) {
         payload.url = inputUrl.value.trim();
         payload.file = state.clearFile ? '' : state.filePath;
         payload.fileName = state.clearFile ? '' : state.fileName;
+        payload.mode = inputMode.value;
       }
       await onSubmit(payload);
       closeModal();
@@ -591,6 +597,7 @@ function openRecordForm(level, record, onSubmit) {
     h('div', { class: 'field' }, h('label', { text: '简介' }), inputIntro),
     h('div', { class: 'field' }, h('label', { text: '标签' }), inputTags, h('p', { class: 'hint', text: '例如：编程，工具，游戏开发' })),
     isItem ? h('div', { class: 'field' }, h('label', { text: '链接' }), inputUrl) : null,
+    isItem ? h('div', { class: 'field' }, h('label', { text: '展示方式' }), inputMode) : null,
     isItem ? h('div', { class: 'field' }, h('label', { text: '文件' }), fileLabel, fileInput, fileChosen) : null,
     errorBox
   );
@@ -882,7 +889,10 @@ async function initItemsPage() {
     renderTagFilter(items, state, refresh);
     const list = applyFilters(items, state);
     grid.replaceChildren(...list.map((record) => makeTile(record, {
-      onOpen: () => { location.href = 'item.html?space=' + encodeURIComponent(spaceId) + '&item=' + encodeURIComponent(record.id); },
+      onOpen: () => {
+        const suffix = '?space=' + encodeURIComponent(spaceId) + '&item=' + encodeURIComponent(record.id);
+        location.href = (record.mode === 'timeline' ? 'timeline.html' : 'item.html') + suffix;
+      },
       onEdit: () => editItem(record),
       onDelete: () => removeItem(record)
     })));
@@ -1019,6 +1029,130 @@ async function initItemPage() {
   }
 }
 
+/* ---------- 页面：时间线（资讯） ---------- */
+
+const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+function formatDay(dateStr) {
+  const parts = String(dateStr || '').split('-').map(Number);
+  if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return String(dateStr || '');
+  const date = new Date(parts[0], parts[1] - 1, parts[2]);
+  return parts[1] + '月' + parts[2] + '日 ' + (WEEKDAYS[date.getDay()] || '');
+}
+
+function formatTime(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  const local = new Date(date.getTime() + 8 * 3600 * 1000);
+  const hh = String(local.getUTCHours()).padStart(2, '0');
+  const mm = String(local.getUTCMinutes()).padStart(2, '0');
+  return hh + ':' + mm;
+}
+
+function renderTimelineDay(day) {
+  const itemById = new Map((day.items || []).map((entry) => [entry.id, entry]));
+  const summary = day.summary || null;
+
+  const summaryBox = summary && (summary.focus || (summary.points || []).length || (summary.picks || []).length)
+    ? h('div', { class: 'tl-summary' },
+      summary.focus ? h('p', { class: 'tl-focus', text: summary.focus }) : null,
+      (summary.points || []).length
+        ? h('ul', { class: 'tl-points' }, summary.points.map((point) => h('li', { text: point })))
+        : null,
+      (summary.picks || []).length
+        ? h('div', {},
+          h('h3', { class: 'tl-h3', text: '值得一看' }),
+          h('ul', { class: 'tl-picks' }, summary.picks.map((pick) => {
+            const target = itemById.get(pick.id);
+            if (!target) return null;
+            return h('li', {},
+              h('a', { href: target.url, target: '_blank', rel: 'noopener noreferrer', text: target.title }),
+              pick.why ? h('span', { class: 'tl-why', text: ' — ' + pick.why }) : null
+            );
+          }))
+        )
+        : null
+    )
+    : null;
+
+  const items = (day.items || []).map((entry) => h('li', { class: 'tl-item' },
+    h('div', { class: 'tl-item-head' },
+      h('time', { class: 'tl-time', text: formatTime(entry.time) }),
+      h('a', { class: 'tl-link', href: entry.url, target: '_blank', rel: 'noopener noreferrer', text: entry.title })
+    ),
+    h('p', {
+      class: 'tl-meta',
+      text: [entry.source, entry.category, entry.score ? 'AI 评分 ' + entry.score : ''].filter(Boolean).join(' · ')
+    }),
+    entry.summary ? h('p', { class: 'tl-ex', text: entry.summary }) : null
+  ));
+
+  const issues = (day.issues || []).map((issue) => h('li', {},
+    h('a', { href: issue.url, target: '_blank', rel: 'noopener noreferrer', text: issue.title })
+  ));
+
+  return h('section', { class: 'tl-day' },
+    h('h2', { class: 'tl-date', text: formatDay(day.date) }),
+    summaryBox,
+    items.length ? h('ul', { class: 'tl-items' }, items) : null,
+    issues.length
+      ? h('div', { class: 'tl-batch' }, h('h3', { class: 'tl-h3', text: 'The Batch' }), h('ul', {}, issues))
+      : null
+  );
+}
+
+async function initTimelinePage() {
+  const host = $('#timeline');
+  const params = new URLSearchParams(location.search);
+  const spaceId = params.get('space');
+  const itemId = params.get('item');
+  if (!spaceId || !itemId) {
+    host.replaceChildren(h('p', { class: 'empty', text: '缺少参数，请从空间里点进来。' }));
+    return;
+  }
+
+  let space = null;
+  let item = null;
+  let data = null;
+
+  try {
+    const spaces = await readSpaces();
+    space = spaces.find((entry) => entry.id === spaceId) || null;
+    const items = await readItems(spaceId);
+    item = items.find((entry) => entry.id === itemId) || null;
+
+    const res = await fetch(ROOT + SITE_DATA + '/timeline/' + encodeURIComponent(itemId) + '.json?t=' + Date.now(), { cache: 'no-store' });
+    if (res.ok) data = await res.json();
+  } catch (err) {
+    host.replaceChildren(h('p', { class: 'empty', text: err.message }));
+    return;
+  }
+
+  const title = item ? item.name : '资讯';
+  document.title = title + ' · ' + (space ? space.name : '资料') + ' · Lin_web';
+
+  const header = h('div', {},
+    h('p', { class: 'crumbs' },
+      h('a', { href: 'space.html?space=' + encodeURIComponent(spaceId), text: '← 返回 ' + (space ? space.name : '资料区') })
+    ),
+    h('h1', { class: 'detail-title', text: title }),
+    h('p', {
+      class: 'detail-meta',
+      text: data && data.updatedAt
+        ? '最近更新 ' + new Date(data.updatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })
+        : '还没有更新过'
+    })
+  );
+
+  const days = data && Array.isArray(data.days) ? data.days : [];
+  if (!days.length) {
+    host.replaceChildren(header, h('p', { class: 'empty', text: '还没有数据。定时任务跑过一次之后，这里就会出现当天的资讯。' }));
+    return;
+  }
+
+  host.replaceChildren(header, ...days.map(renderTimelineDay));
+}
+
 /* ---------- 启动 ---------- */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1027,4 +1161,5 @@ document.addEventListener('DOMContentLoaded', () => {
   else if (PAGE === 'spaces') initSpacesPage();
   else if (PAGE === 'items') initItemsPage();
   else if (PAGE === 'item') initItemPage();
+  else if (PAGE === 'timeline') initTimelinePage();
 });
