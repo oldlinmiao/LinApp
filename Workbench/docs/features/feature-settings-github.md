@@ -31,12 +31,20 @@
 - 没配置令牌时：能正常看列表和内容（读公开的静态 JSON）。
 - 点「新建 / 编辑 / 删除」：弹出设置窗口，说明"现在只能看、不能改"。
 
-## 5. 令牌获取步骤（写进设置窗口里的说明）
+## 5. 令牌获取步骤（设置窗口里的说明，与界面文案保持一致）
 
-1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token。
+界面上的说明文字：
+
+> 若没有令牌，请生成令牌：GitHub → Settings → Developer settings → Personal access tokens（Fine-grained tokens）→ Generate new token → Contents: Read and write
+
+拆开就是：
+
+1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → **Generate new token**。
 2. Repository access 选 **Only select repositories**，只勾这一个仓库。
 3. Permissions → Repository permissions → **Contents: Read and write**。
 4. 生成后复制，粘到设置里；令牌只显示一次。
+
+设置窗口的副标题固定为「需要配置 GitHub 数据才能进行添加」，用来解释为什么必须先配置。
 
 ## 6. 安全约定
 

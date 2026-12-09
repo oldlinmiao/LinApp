@@ -373,9 +373,9 @@ function openSettings(reason) {
     h('div', { class: 'field' }, h('label', { text: '仓库名' }), fields.repo),
     h('div', { class: 'field' }, h('label', { text: '分支' }), fields.branch),
     h('div', { class: 'field' },
-      h('label', { text: '访问令牌（fine-grained，仅本仓库，Contents: Read and write）' }),
+      h('label', { text: '访问令牌' }),
       fields.token,
-      h('p', { class: 'hint', text: 'GitHub → Settings → Developer settings → Fine-grained tokens → 只授权这一个仓库 → Contents: Read and write' })
+      h('p', { class: 'hint', text: '若没有令牌，请生成令牌：GitHub → Settings → Developer settings → Personal access tokens（Fine-grained tokens）→ Generate new token → Contents: Read and write' })
     ),
     status,
     h('details', { class: 'details' },
@@ -436,7 +436,7 @@ function openSettings(reason) {
     };
   }
 
-  mountModal(h('div', {}, modalHeader('GitHub 数据设置', '数据存在你自己的仓库里'), body, footer), { wide: false });
+  mountModal(h('div', {}, modalHeader('GitHub 数据设置', '需要配置 GitHub 数据才能进行添加'), body, footer), { wide: false });
 }
 
 /* ---------- 表单弹窗（新建 / 编辑） ---------- */
@@ -784,7 +784,7 @@ async function initSpacesPage() {
   syncSettingsButton();
   $('#btn-settings').addEventListener('click', () => openSettings(''));
   $('#btn-new').addEventListener('click', () => {
-    if (!hasWriteCfg()) { openSettings('新建的空间要写进你的 GitHub 仓库，先填仓库和令牌（只需配置一次）。'); return; }
+    if (!hasWriteCfg()) { openSettings('需要配置 GitHub 数据才能进行添加：先填仓库和令牌（只需配置一次）。'); return; }
     openRecordForm('space', null, async (payload) => {
       const record = Object.assign({}, payload, { id: uid(), createdAt: nowISO(), updatedAt: nowISO() });
       const next = spaces.concat(record);
@@ -878,7 +878,7 @@ async function initItemsPage() {
   $('#space-intro').textContent = space.intro || '';
 
   $('#btn-new').addEventListener('click', () => {
-    if (!hasWriteCfg()) { openSettings('新建的内容要写进你的 GitHub 仓库，先填仓库和令牌（只需配置一次）。'); return; }
+    if (!hasWriteCfg()) { openSettings('需要配置 GitHub 数据才能进行添加：先填仓库和令牌（只需配置一次）。'); return; }
     openRecordForm('item', null, async (payload) => {
       const record = Object.assign({}, payload, { id: uid(), createdAt: nowISO(), updatedAt: nowISO() });
       const next = items.concat(record);
