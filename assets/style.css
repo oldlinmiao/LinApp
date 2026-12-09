@@ -978,6 +978,119 @@ textarea.input {
   color: var(--text);
 }
 
+/* ---------- 模型榜 ---------- */
+
+.vendor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 14px 0 8px;
+}
+
+.vendor-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.vendor-name {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.vendor-model {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.vendor-meta,
+.vendor-new {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.board-table {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.board-table th,
+.board-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.board-table th {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.board-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.board-model {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.board-model:hover {
+  text-decoration: underline;
+}
+
+.col-rank {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.col-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-vendor,
+.col-price,
+.col-ctx,
+.col-date {
+  white-space: nowrap;
+}
+
+.col-price,
+.col-ctx,
+.col-date {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.col-tags {
+  min-width: 170px;
+}
+
+.board-empty {
+  padding: 22px;
+  color: var(--muted);
+  text-align: center;
+}
+
 /* ---------- 页脚 ---------- */
 
 .site-footer {

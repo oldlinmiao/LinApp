@@ -15,7 +15,8 @@
 | `knowledge/index.html` | 资料区：空间列表、新建、筛选与搜索 | 草稿 |
 | `knowledge/space.html` | 空间内部：内容列表、新建、筛选与搜索 | 草稿 |
 | `knowledge/item.html` | 内容详情：封面、简介、链接、文件预览/下载 | 草稿 |
-| `knowledge/timeline.html` | 内容详情的时间线版（AI 资讯），读 `data/timeline/` | 草稿 |
+| `knowledge/models.html` | 内容详情的模型榜版，读 `data/models/board.json` | 草稿 |
+| `knowledge/timeline.html` | （备用）时间线版，读 `data/timeline/` | 暂停 |
 | `works/index.html` | 作品展示区（占位） | 草稿 |
 | `todo/index.html` | 待定区（空页，将来新区域先放这里） | 草稿 |
 | `assets/style.css` | 全站样式（含浅色/深色） | 草稿 |
@@ -23,7 +24,8 @@
 | `data/spaces.json` | 空间数据，页面新建/编辑后提交到这里 | 已确认 |
 | `data/items/` | 每个空间一个 JSON，首次新建内容时自动生成 | 待建 |
 | `data/uploads/` | 上传的封面与文件，首次上传时自动生成 | 待建 |
-| `data/timeline/` | 每条时间线内容一个 JSON，由 GitHub Actions 定时写入 | 已建 |
+| `data/timeline/` | （备用）时间线数据 | 暂停 |
+| `data/models/` | 模型榜数据，由 GitHub Actions 每天写入 | 已建 |
 | `.nojekyll` | 空文件，让 Pages 跳过 Jekyll 处理 | 已确认 |
 
 `Workbench/`、`WorkInfo/` 里的文档也会被一起发布到线上（仓库是公开的），不影响使用。

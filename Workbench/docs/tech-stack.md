@@ -181,17 +181,17 @@ py -m http.server 8080 --directory .
 6. **仓库必须公开**（免费 Pages），因此数据文件公开可读。
 7. **测试覆盖有限**：`Workbench/scripts/tests/app.test.js` 用 Node 跑了纯逻辑（筛选/搜索/排序/base64/标签）和数据层（读写、sha、上传、错误翻译）；但浏览器里的点按、弹窗、上传交互仍需人工验证。
 
-## 12. AI 模型动态管线（每日自动）
+## 12. 模型榜管线（每日自动）
 
-用途：资料区里「Ai资讯」这个内容，每天自动收集**模型发布/版本更新**并生成「变了什么 / 用起来 / 适合谁」的总结。详见 [`features/feature-timeline.md`](features/feature-timeline.md)。
+用途：资料区里「Ai资讯」这个内容，现在展示的是**模型榜**——各家最强/最新的模型、官方价格、排名与标签。详见 [`features/feature-model-board.md`](features/feature-model-board.md)。
 
 ```text
-GitHub Actions（cron，每天 4 次）
-   └─ node Workbench/scripts/collect-ai-news.js --item <内容id>
-        ├─ GET https://aihot.news/api/v1/items?mode=all&category=ai-models
-        ├─ 按 publishedAt 换算北京时间归日、按 id 去重、与已有数据合并
-        ├─ 调 AI（OpenAI 兼容 /chat/completions）生成当天模型总结
-        └─ 写 data/timeline/<内容id>.json
+GitHub Actions（cron，每天 1 次，北京 08:10）
+   └─ node Workbench/scripts/collect-model-board.js
+        ├─ GET https://aihot.news/leaderboard.md        名次 / 评分 / 上线 / 价格摘要
+        ├─ GET https://aihot.news/leaderboard/prices.md 输入 / 输出 / 缓存 / 折算价 / 上下文
+        ├─ 合并、按厂商聚合、计算标签
+        └─ 写 data/models/board.json
    └─ git commit & push → Pages 重建 → 页面更新
 ```
 
@@ -199,17 +199,15 @@ GitHub Actions（cron，每天 4 次）
 
 | 项 | 说明 |
 | --- | --- |
-| 数据源 | AIHOT 公开 JSON 接口（匿名只读、无需 Key），比抓 HTML 稳；User-Agent 用 `aihot-api/2.0.0` |
-| 只要模型类 | 固定 `category=ai-models`；不发散到行业/政策/观点 |
-| 回填策略 | 首次运行 `window=7d`，之后 `window=24h` |
-| 每条字段 | id / 标题 / 摘要 / 来源 / AIHOT 链接 / 原文链接 / 发布时间 / 评分 / 编辑推荐理由 |
-| AI 接口 | OpenAI 兼容，默认 `https://api.deepseek.com/v1` + `deepseek-chat` |
-| 密钥 | 仓库 Settings → Secrets and variables → Actions → `AI_API_KEY`（RULES 第 9 节第 11 条） |
-| 变量（可选） | `AI_BASE_URL`、`AI_MODEL`、`AI_ITEM_ID` |
-| 没密钥时 | 照常采集，只是没有「变了什么/用起来」总结 |
-| AI 失败时 | 只影响当天总结，数据照写，下次运行重试 |
-| 限流 | 接口建议按 `Cache-Control` 间隔访问；我们的频率（每天 4 次）远低于限制 |
+| 为什么用 Markdown 版 | AIHOT 官方提供的机器可读页面，比抓网页 HTML 稳 |
+| 解析方式 | 正则解析 Markdown 表格，无依赖 |
+| 数据规模 | 约 88 个模型 / 19 家厂商 |
+| 标签 | 第一梯队、厂商最强、最新发布、超长上下文、价格档 —— 由我们按数据计算，不是官方分类 |
+| 密钥 | 不需要：榜单是公开只读页面 |
+| 更新频率 | 每天一次；AIHOT 榜单本身也按天更新 |
 | 站点发布 | 仍走「分支 + 根目录」，Actions 只负责采集 |
+
+> 旧的「AI 资讯时间线」（`collect-ai-news.js` + `timeline.html`）保留在仓库里但已不再定时运行，作为备用。要不要删除待定。
 ## 13. 技术决策记录
 
 | 日期 | 决策 | 理由 |

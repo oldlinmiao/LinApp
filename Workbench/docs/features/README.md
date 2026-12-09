@@ -12,8 +12,9 @@
 | F-06、F-11 | 删除与永久删除确认 | [feature-delete-confirm.md](feature-delete-confirm.md) | 草稿 |
 | F-08、F-12 | 空间内部（内容列表、筛选与搜索） | [feature-item-list.md](feature-item-list.md) | 草稿 |
 | F-13 | 内容查看（文件 / 链接） | [feature-item-view.md](feature-item-view.md) | 草稿 |
-| F-16 | AI 资讯时间线（每日采集 + AI 总结） | [feature-timeline.md](feature-timeline.md) | 草稿 |
-| F-17 | 内容「展示方式」：卡片 / 时间线 | [feature-item-list.md](feature-item-list.md) | 草稿 |
+| F-16 | AI 模型榜（各家最新模型、价格、排名、标签） | [feature-model-board.md](feature-model-board.md) | 草稿 |
+| — | （备用）AI 资讯时间线 | [feature-timeline.md](feature-timeline.md) | 暂停 |
+| F-17 | 内容「展示方式」：卡片 / 模型榜 / 时间线 | [feature-item-list.md](feature-item-list.md) | 草稿 |
 | F-15 | GitHub 连接设置 | [feature-settings-github.md](feature-settings-github.md) | 草稿 |
 | F-14 | 作品展示区 | 待定（下一轮讨论） | 待定 |
 

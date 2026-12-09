@@ -14,7 +14,8 @@
 | [`docs/features/`](docs/features/README.md) | 每个功能一份文档（含模板与索引） | 草稿 |
 | [`scripts/preview.ps1`](scripts/preview.ps1) | 本地预览：起一个静态服务器 | 已确认 |
 | [`scripts/serve.js`](scripts/serve.js) | 预览用的极简静态服务器（无依赖） | 已确认 |
-| [`scripts/collect-ai-news.js`](scripts/collect-ai-news.js) | 采集 AIHOT 模型类资讯，按天聚合、调用 AI 写「变了什么/用起来」，写 `data/timeline/` | 已确认 |
+| [`scripts/collect-model-board.js`](scripts/collect-model-board.js) | 抓 AIHOT 模型榜与价格榜，合并成 `data/models/board.json` | 已确认 |
+| [`scripts/collect-ai-news.js`](scripts/collect-ai-news.js) | （备用）采集模型类资讯写时间线，当前不再定时运行 | 暂停 |
 | [`scripts/tests/app.test.js`](scripts/tests/app.test.js) | 前端单测：纯逻辑 + GitHub 数据层（`node` 直接跑） | 已确认 |
 
 ## 计划中（尚未创建）

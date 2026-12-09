@@ -461,9 +461,13 @@ function openRecordForm(level, record, onSubmit) {
   const inputUrl = isItem ? h('input', { class: 'input', type: 'url', value: record ? record.url || '' : '', placeholder: 'https://', maxlength: '500' }) : null;
   const inputMode = isItem ? h('select', { class: 'input' },
     h('option', { value: 'cards', text: '卡片（默认）' }),
-    h('option', { value: 'timeline', text: '时间线（用于每天更新的资讯）' })
+    h('option', { value: 'board', text: '模型榜（排行榜）' }),
+    h('option', { value: 'timeline', text: '时间线（按天资讯）' })
   ) : null;
-  if (inputMode) inputMode.value = record && record.mode === 'timeline' ? 'timeline' : 'cards';
+  if (inputMode) {
+    const mode = record && record.mode;
+    inputMode.value = mode === 'timeline' || mode === 'board' ? mode : 'cards';
+  }
 
   const coverPreview = h('img', { class: 'preview-img', alt: '封面预览' });
   const coverEmpty = h('div', { class: 'preview-empty', text: '未选封面' });
@@ -891,7 +895,10 @@ async function initItemsPage() {
     grid.replaceChildren(...list.map((record) => makeTile(record, {
       onOpen: () => {
         const suffix = '?space=' + encodeURIComponent(spaceId) + '&item=' + encodeURIComponent(record.id);
-        location.href = (record.mode === 'timeline' ? 'timeline.html' : 'item.html') + suffix;
+        const page = record.mode === 'board' ? 'models.html'
+          : record.mode === 'timeline' ? 'timeline.html'
+            : 'item.html';
+        location.href = page + suffix;
       },
       onEdit: () => editItem(record),
       onDelete: () => removeItem(record)
@@ -1181,6 +1188,161 @@ async function initTimelinePage() {
   host.replaceChildren(header, ...days.map(renderTimelineDay));
 }
 
+/* ---------- 页面：模型榜 ---------- */
+
+function fmtPrice(cny) {
+  if (cny === null || cny === undefined || Number.isNaN(cny)) return '—';
+  if (cny === 0) return '免费';
+  return '¥' + (cny >= 10 ? String(Math.round(cny * 10) / 10) : cny.toFixed(2));
+}
+
+function fmtContext(tokens) {
+  if (!tokens) return '—';
+  return tokens >= 10000 ? (tokens / 10000) + ' 万' : String(tokens);
+}
+
+function renderVendorCards(vendors) {
+  const top = vendors.slice(0, 8);
+  return h('div', { class: 'vendor-grid' }, top.map((vendor) => h('div', { class: 'vendor-card' },
+    h('div', { class: 'vendor-name', text: vendor.name }),
+    h('div', { class: 'vendor-model', text: vendor.best.name }),
+    h('div', { class: 'vendor-meta', text: '评分 ' + vendor.best.score + ' · ' + fmtPrice(vendor.best.typicalCny) + ' / 百万 token' }),
+    h('div', { class: 'vendor-new', text: '最新：' + vendor.newest.name + (vendor.newest.releasedAt ? '（' + vendor.newest.releasedAt + '）' : '') })
+  )));
+}
+
+function renderBoardRows(tbody, models, emptyNode) {
+  if (!models.length) {
+    tbody.replaceChildren(h('tr', {}, h('td', { colspan: '8', class: 'board-empty', text: '没有符合条件的模型。' })));
+    return;
+  }
+
+  tbody.replaceChildren(...models.map((model) => h('tr', {},
+    h('td', { class: 'col-rank', text: model.rank ? String(model.rank) : '—' }),
+    h('td', {}, h('a', { class: 'board-model', href: model.url, target: '_blank', rel: 'noopener noreferrer', text: model.name })),
+    h('td', { class: 'col-vendor', text: model.vendor }),
+    h('td', { class: 'col-score', text: String(model.score) }),
+    h('td', { class: 'col-price', text: model.price.free ? '免费' : (fmtPrice(model.price.inCny) + ' / ' + fmtPrice(model.price.outCny)) }),
+    h('td', { class: 'col-ctx', text: fmtContext(model.price.contextTokens) }),
+    h('td', { class: 'col-date', text: model.releasedAt || '—' }),
+    h('td', { class: 'col-tags' }, (model.tags || []).map((tag) => h('span', { class: 'tag', text: tag })))
+  )));
+}
+
+async function initBoardPage() {
+  const host = $('#board');
+  const params = new URLSearchParams(location.search);
+  const spaceId = params.get('space');
+  const itemId = params.get('item');
+  if (!spaceId || !itemId) {
+    host.replaceChildren(h('p', { class: 'empty', text: '缺少参数，请从空间里点进来。' }));
+    return;
+  }
+
+  let space = null;
+  let item = null;
+  let board = null;
+
+  try {
+    const spaces = await readSpaces();
+    space = spaces.find((entry) => entry.id === spaceId) || null;
+    const items = await readItems(spaceId);
+    item = items.find((entry) => entry.id === itemId) || null;
+    const res = await fetch(ROOT + SITE_DATA + '/models/board.json?t=' + Date.now(), { cache: 'no-store' });
+    if (res.ok) board = await res.json();
+  } catch (err) {
+    host.replaceChildren(h('p', { class: 'empty', text: err.message }));
+    return;
+  }
+
+  if (!board || !Array.isArray(board.models) || !board.models.length) {
+    host.replaceChildren(h('p', { class: 'empty', text: '还没有榜单数据。定时任务跑过一次之后，这里会出现模型榜。' }));
+    return;
+  }
+
+  const title = item ? item.name : '模型榜';
+  document.title = title + ' · ' + (space ? space.name : '资料') + ' · Lin_web';
+
+  const state = { q: '', vendor: 'all', sort: 'score' };
+  const models = board.models;
+
+  const tbody = h('tbody', {});
+  const search = h('input', { class: 'input search', type: 'search', placeholder: '搜模型或厂商', autocomplete: 'off' });
+  const vendorSelect = h('select', { class: 'input' },
+    h('option', { value: 'all', text: '全部厂商（' + models.length + '）' }),
+    ...board.vendors.map((vendor) => h('option', { value: vendor.name, text: vendor.name + '（' + vendor.count + '）' }))
+  );
+  const sortSelect = h('select', { class: 'input' },
+    h('option', { value: 'score', text: '按评分高到低' }),
+    h('option', { value: 'price', text: '按价格低到高' }),
+    h('option', { value: 'newest', text: '按上线时间' })
+  );
+
+  function refresh() {
+    let list = models.filter((model) => {
+      if (state.vendor !== 'all' && model.vendor !== state.vendor) return false;
+      if (state.q) {
+        const hay = (model.name + ' ' + model.vendor).toLowerCase();
+        if (!hay.includes(state.q.toLowerCase())) return false;
+      }
+      return true;
+    });
+
+    if (state.sort === 'price') {
+      list = list.slice().sort((a, b) => (a.price.typicalCny ?? Infinity) - (b.price.typicalCny ?? Infinity));
+    } else if (state.sort === 'newest') {
+      list = list.slice().sort((a, b) => (b.releasedAt || '').localeCompare(a.releasedAt || ''));
+    } else {
+      list = list.slice().sort((a, b) => b.score - a.score);
+    }
+
+    renderBoardRows(tbody, list);
+  }
+
+  search.addEventListener('input', () => { state.q = search.value.trim(); refresh(); });
+  vendorSelect.addEventListener('change', () => { state.vendor = vendorSelect.value; refresh(); });
+  sortSelect.addEventListener('change', () => { state.sort = sortSelect.value; refresh(); });
+
+  const updated = board.updatedAt
+    ? new Date(board.updatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })
+    : '未知';
+
+  host.replaceChildren(
+    h('p', { class: 'crumbs' },
+      h('a', { href: 'space.html?space=' + encodeURIComponent(spaceId), text: '← 返回 ' + (space ? space.name : '资料区') })
+    ),
+    h('h1', { class: 'detail-title', text: title }),
+    h('p', { class: 'lead', text: '各家最强的模型、官方 API 价格与排名，数据来自 AIHOT 模型榜（第三方实测）。' }),
+    h('p', { class: 'detail-meta', text: '榜单更新：' + updated + ' · 共 ' + models.length + ' 个模型 / ' + board.vendors.length + ' 家厂商 · 评分不是正确率，相差不到 3 分先后可能变化' }),
+
+    h('h2', { class: 'detail-h2', text: '厂商速览' }),
+    renderVendorCards(board.vendors),
+
+    h('h2', { class: 'detail-h2', text: '完整榜单' }),
+    h('div', { class: 'toolbar' }, search, vendorSelect, sortSelect),
+    h('div', { class: 'table-wrap' },
+      h('table', { class: 'board-table' },
+        h('thead', {},
+          h('tr', {},
+            h('th', { text: '#' }),
+            h('th', { text: '模型' }),
+            h('th', { text: '厂商' }),
+            h('th', { text: '评分' }),
+            h('th', { text: '价格 / 百万 token（输入 / 输出）' }),
+            h('th', { text: '上下文' }),
+            h('th', { text: '上线' }),
+            h('th', { text: '标签' })
+          )
+        ),
+        tbody
+      )
+    ),
+    h('p', { class: 'hint', text: '价格是厂商官方标价（人民币按页面汇率折算）；标签是根据榜单与价格自动打的，不是官方分类。' })
+  );
+
+  refresh();
+}
+
 /* ---------- 启动 ---------- */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1190,4 +1352,5 @@ document.addEventListener('DOMContentLoaded', () => {
   else if (PAGE === 'items') initItemsPage();
   else if (PAGE === 'item') initItemPage();
   else if (PAGE === 'timeline') initTimelinePage();
+  else if (PAGE === 'board') initBoardPage();
 });
