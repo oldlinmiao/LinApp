@@ -585,7 +585,7 @@ function openRecordForm(level, record, onSubmit) {
     h('div', { class: 'field' },
       h('label', { text: '封面' }),
       coverBox,
-      h('div', { class: 'row-inline' }, coverLabel, btnCoverClear)
+      h('div', { class: 'row-inline' }, coverLabel, coverInput, btnCoverClear)
     ),
     h('div', { class: 'field' }, h('label', { text: '名称（必填）' }), inputName),
     h('div', { class: 'field' }, h('label', { text: '简介' }), inputIntro),
