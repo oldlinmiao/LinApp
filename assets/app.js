@@ -369,7 +369,8 @@ function openSettings(reason) {
     h('div', { class: 'field' },
       h('label', { text: '访问令牌' }),
       fields.token,
-      h('p', { class: 'hint', text: '若没有令牌，请生成令牌：GitHub → Settings → Developer settings → Personal access tokens（Fine-grained tokens）→ Generate new token → Contents: Read and write' })
+      h('p', { class: 'hint', text: '若没有令牌，请生成令牌：GitHub → Settings → Developer settings → Personal access tokens（Fine-grained tokens）→ Generate new token → Contents: Read and write' }),
+      h('p', { class: 'hint', text: '要用「现在更新 / 定时更新」两个按钮，同一个令牌还要勾上 Actions: Read and write。' })
     ),
     status,
     h('details', { class: 'details' },
@@ -1248,8 +1249,7 @@ async function initBoardPage() {
     space = spaces.find((entry) => entry.id === spaceId) || null;
     const items = await readItems(spaceId);
     item = items.find((entry) => entry.id === itemId) || null;
-    const res = await fetch(ROOT + SITE_DATA + '/models/board.json?t=' + Date.now(), { cache: 'no-store' });
-    if (res.ok) board = await res.json();
+    board = await readBoard();
   } catch (err) {
     host.replaceChildren(h('p', { class: 'empty', text: err.message }));
     return;
@@ -1307,6 +1307,33 @@ async function initBoardPage() {
     ? new Date(board.updatedAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false })
     : '未知';
 
+  const statusNode = h('p', { class: 'hint board-status', text: '' });
+
+  const btnNow = h('button', { class: 'btn primary', type: 'button', text: '现在更新' });
+  btnNow.addEventListener('click', async () => {
+    btnNow.disabled = true;
+    btnNow.textContent = '更新中…';
+    try {
+      await triggerBoardUpdate((text) => { statusNode.textContent = text; });
+    } finally {
+      btnNow.disabled = false;
+      btnNow.textContent = '现在更新';
+    }
+  });
+
+  const btnSchedule = h('button', { class: 'btn ghost', type: 'button', text: '定时更新' });
+  btnSchedule.addEventListener('click', () => openScheduleModal());
+
+  if (hasWriteCfg()) {
+    const cfg = loadCfg();
+    ghRead(cfg, WORKFLOW_PATH).then((file) => {
+      if (!file) return;
+      const cron = extractCron(file.text);
+      const bj = cron ? cronToBeijing(cron) : null;
+      if (bj) statusNode.textContent = '定时更新：每天 ' + bj + '（北京时间）';
+    }).catch(() => {});
+  }
+
   host.replaceChildren(
     h('p', { class: 'crumbs' },
       h('a', { href: 'space.html?space=' + encodeURIComponent(spaceId), text: '← 返回 ' + (space ? space.name : '资料区') })
@@ -1314,6 +1341,7 @@ async function initBoardPage() {
     h('h1', { class: 'detail-title', text: title }),
     h('p', { class: 'lead', text: '各家最强的模型、官方 API 价格与排名，数据来自 AIHOT 模型榜（第三方实测）。' }),
     h('p', { class: 'detail-meta', text: '榜单更新：' + updated + ' · 共 ' + models.length + ' 个模型 / ' + board.vendors.length + ' 家厂商 · 评分不是正确率，相差不到 3 分先后可能变化' }),
+    h('div', { class: 'board-actions' }, btnNow, btnSchedule, statusNode),
 
     h('h2', { class: 'detail-h2', text: '厂商速览' }),
     renderVendorCards(board.vendors),
@@ -1341,6 +1369,181 @@ async function initBoardPage() {
   );
 
   refresh();
+}
+
+/* ---------- 模型榜：现在更新 / 定时更新 ---------- */
+
+const WORKFLOW_PATH = '.github/workflows/daily-model-board.yml';
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/** 北京时间 HH:MM → GitHub cron（UTC） */
+function toCron(hour, minute) {
+  const h = ((Number(hour) - 8) % 24 + 24) % 24;
+  return String(Number(minute)).padStart(2, '0') + ' ' + h + ' * * *';
+}
+
+/** cron → 北京时间 HH:MM */
+function cronToBeijing(cron) {
+  const parts = String(cron || '').trim().split(/\s+/);
+  if (parts.length < 2) return null;
+  const minute = Number(parts[0]);
+  const hour = Number(parts[1]);
+  if (Number.isNaN(minute) || Number.isNaN(hour)) return null;
+  const bj = (hour + 8) % 24;
+  return String(bj).padStart(2, '0') + ':' + String(minute).padStart(2, '0');
+}
+
+function extractCron(workflowText) {
+  const block = /# SCHEDULE-BEGIN([\s\S]*?)# SCHEDULE-END/.exec(String(workflowText || ''));
+  const source = block ? block[1] : String(workflowText || '');
+  const m = /cron:\s*'([^']+)'/.exec(source);
+  return m ? m[1] : null;
+}
+
+/** 读榜单：配了令牌走 API（拿最新），否则读同站点的静态文件 */
+async function readBoard() {
+  const cfg = loadCfg();
+  if (cfg && cfg.token && cfg.owner && cfg.repo) {
+    const file = await ghRead(cfg, 'data/models/board.json');
+    if (file) return JSON.parse(file.text);
+  }
+  const res = await fetch(ROOT + SITE_DATA + '/models/board.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!res.ok) throw new Error('读取榜单失败（HTTP ' + res.status + '）');
+  return res.json();
+}
+
+/** 触发一次「每日模型榜」工作流，然后等它跑完 */
+async function triggerBoardUpdate(setStatus) {
+  const cfg = loadCfg();
+  if (!cfg || !cfg.token || !cfg.owner || !cfg.repo) {
+    openSettings('「现在更新」需要先配置 GitHub 仓库与令牌，并且令牌要勾上 Actions: Read and write。');
+    return;
+  }
+
+  setStatus('正在触发更新…');
+
+  const dispatchURL = API + '/repos/' + cfg.owner + '/' + cfg.repo + '/actions/workflows/daily-model-board.yml/dispatches';
+  let res;
+  try {
+    res = await fetch(dispatchURL, {
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, authHeaders(cfg)),
+      body: JSON.stringify({ ref: cfg.branch || 'main' })
+    });
+  } catch (err) {
+    setStatus('触发失败：' + err.message);
+    return;
+  }
+
+  if (res.status === 401) { setStatus('令牌无效或已过期，请重新设置。'); return; }
+  if (res.status === 403 || res.status === 404) {
+    setStatus('令牌缺少 Actions 权限：去 GitHub 令牌里加 Actions: Read and write 再试。');
+    return;
+  }
+  if (!res.ok && res.status !== 204) { setStatus('触发失败（HTTP ' + res.status + '）。'); return; }
+
+  setStatus('已触发，正在等待运行完成（通常 30~60 秒）…');
+
+  const startedAt = Date.now();
+  for (let i = 0; i < 40; i++) {
+    await sleep(4000);
+    try {
+      const listRes = await fetch(
+        API + '/repos/' + cfg.owner + '/' + cfg.repo + '/actions/workflows/daily-model-board.yml/runs?per_page=5',
+        { headers: authHeaders(cfg), cache: 'no-store' }
+      );
+      if (!listRes.ok) continue;
+      const data = await listRes.json();
+      const run = (data.workflow_runs || []).find((entry) => Date.parse(entry.created_at) >= startedAt - 120000);
+      if (run && run.status === 'completed') {
+        if (run.conclusion === 'success') {
+          setStatus('更新完成，正在重新读取…');
+          await sleep(1200);
+          location.reload();
+        } else {
+          setStatus('运行结束但失败了（' + run.conclusion + '），去 Actions 页面看日志。');
+        }
+        return;
+      }
+    } catch { /* 网络抖动就继续等 */ }
+  }
+
+  setStatus('等待超时。任务可能还在跑，过一两分钟刷新页面看看。');
+}
+
+/** 定时更新时间设置 */
+async function openScheduleModal() {
+  const cfg = loadCfg();
+  if (!cfg || !cfg.token || !cfg.owner || !cfg.repo) {
+    openSettings('「定时更新」需要先配置 GitHub 仓库与令牌。');
+    return;
+  }
+
+  let file = null;
+  let current = '08:10';
+  try {
+    file = await ghRead(cfg, WORKFLOW_PATH);
+    if (!file) { toast('找不到工作流文件', 'error'); return; }
+    const cron = extractCron(file.text);
+    if (cron) current = cronToBeijing(cron) || current;
+  } catch (err) {
+    toast(err.message, 'error');
+    return;
+  }
+
+  const input = h('input', { class: 'input', type: 'time', value: current });
+  const status = h('p', { class: 'hint', text: '当前：每天 ' + current + '（北京时间）' });
+  const btnSave = h('button', { class: 'btn primary', type: 'button', text: '保存' });
+  const btnCancel = h('button', { class: 'btn ghost', type: 'button', text: '取消' });
+
+  btnCancel.addEventListener('click', closeModal);
+
+  btnSave.addEventListener('click', async () => {
+    const value = input.value;
+    if (!/^\d{2}:\d{2}$/.test(value)) { status.textContent = '请选择一个时间。'; return; }
+
+    const [hh, mm] = value.split(':').map(Number);
+    const cron = toCron(hh, mm);
+    const utcHour = ((hh - 8) % 24 + 24) % 24;
+    const block = '# SCHEDULE-BEGIN\n'
+      + '    # UTC ' + String(utcHour).padStart(2, '0') + ':' + String(mm).padStart(2, '0') + ' = 北京 ' + value + '\n'
+      + "    - cron: '" + cron + "'\n"
+      + '    # SCHEDULE-END';
+
+    const updated = /# SCHEDULE-BEGIN[\s\S]*?# SCHEDULE-END/.test(file.text)
+      ? file.text.replace(/# SCHEDULE-BEGIN[\s\S]*?# SCHEDULE-END/, block)
+      : file.text;
+
+    btnSave.disabled = true;
+    btnSave.textContent = '保存中…';
+    try {
+      await ghWrite(cfg, WORKFLOW_PATH, textToBase64(updated), '调整模型榜更新时间：每天 ' + value, file.sha);
+      closeModal();
+      toast('已改为每天 ' + value + '（北京时间）', 'ok');
+    } catch (err) {
+      btnSave.disabled = false;
+      btnSave.textContent = '保存';
+      status.textContent = err.message;
+    }
+  });
+
+  const body = h('div', { class: 'modal-body' },
+    h('div', { class: 'field' },
+      h('label', { text: '每天什么时候更新（北京时间）' }),
+      input,
+      h('p', { class: 'hint', text: 'GitHub 的定时任务可能延迟几分钟，不会精确到秒。' })
+    ),
+    status
+  );
+
+  mountModal(h('div', {},
+    modalHeader('定时更新', '改写工作流里的 cron，提交到仓库后生效'),
+    body,
+    h('div', { class: 'modal-foot' }, h('span', { class: 'spacer' }), btnCancel, btnSave)
+  ));
 }
 
 /* ---------- 启动 ---------- */

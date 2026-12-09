@@ -1,9 +1,11 @@
 name: 每日模型榜
 
 on:
-  # UTC 00:10 = 北京 08:10
   schedule:
+    # SCHEDULE-BEGIN
+    # UTC 00:10 = 北京 08:10（下面这行由站点的「定时更新」按钮改写，别删标记）
     - cron: '10 0 * * *'
+    # SCHEDULE-END
   # Actions 页面也能手动点一下
   workflow_dispatch:
 

@@ -1091,6 +1091,19 @@ textarea.input {
   text-align: center;
 }
 
+.board-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 6px 0 10px;
+}
+
+.board-status {
+  margin: 0;
+  flex: 1 1 240px;
+}
+
 /* ---------- 页脚 ---------- */
 
 .site-footer {
