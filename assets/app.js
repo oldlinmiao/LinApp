@@ -1049,13 +1049,31 @@ function formatTime(iso) {
   return hh + ':' + mm;
 }
 
+function renderModelList(models) {
+  return h('ul', { class: 'tl-models' }, models.map((model) => h('li', { class: 'tl-model' },
+    h('div', { class: 'tl-model-head' },
+      h('span', { class: 'tl-model-name', text: model.name || '模型' }),
+      model.url
+        ? h('a', { class: 'tl-model-link', href: model.url, target: '_blank', rel: 'noopener noreferrer', text: '原文 ↗' })
+        : null
+    ),
+    h('dl', { class: 'tl-model-rows' },
+      h('div', {}, h('dt', { text: '变了什么' }), h('dd', { text: model.changed || '—' })),
+      h('div', {}, h('dt', { text: '用起来' }), h('dd', { text: model.experience || '暂无实测评价' })),
+      model.forWho ? h('div', {}, h('dt', { text: '适合' }), h('dd', { text: model.forWho })) : null
+    )
+  )));
+}
+
 function renderTimelineDay(day) {
   const itemById = new Map((day.items || []).map((entry) => [entry.id, entry]));
   const summary = day.summary || null;
+  const models = summary && Array.isArray(summary.models) ? summary.models : [];
 
-  const summaryBox = summary && (summary.focus || (summary.points || []).length || (summary.picks || []).length)
+  const summaryBox = summary && (summary.focus || models.length || (summary.points || []).length || (summary.picks || []).length)
     ? h('div', { class: 'tl-summary' },
       summary.focus ? h('p', { class: 'tl-focus', text: summary.focus }) : null,
+      models.length ? renderModelList(models) : null,
       (summary.points || []).length
         ? h('ul', { class: 'tl-points' }, summary.points.map((point) => h('li', { text: point })))
         : null,
@@ -1075,17 +1093,21 @@ function renderTimelineDay(day) {
     )
     : null;
 
-  const items = (day.items || []).map((entry) => h('li', { class: 'tl-item' },
+  const allItems = (day.items || []).map((entry) => h('li', { class: 'tl-item' },
     h('div', { class: 'tl-item-head' },
       h('time', { class: 'tl-time', text: formatTime(entry.time) }),
       h('a', { class: 'tl-link', href: entry.url, target: '_blank', rel: 'noopener noreferrer', text: entry.title })
     ),
     h('p', {
       class: 'tl-meta',
-      text: [entry.source, entry.category, entry.score ? 'AI 评分 ' + entry.score : ''].filter(Boolean).join(' · ')
+      text: [entry.source, entry.score ? 'AI 评分 ' + entry.score : ''].filter(Boolean).join(' · ')
     }),
     entry.summary ? h('p', { class: 'tl-ex', text: entry.summary }) : null
   ));
+
+  const hasModels = models.length > 0;
+  const visibleItems = hasModels ? [] : allItems.slice(0, 10);
+  const restItems = hasModels ? allItems : allItems.slice(10);
 
   const issues = (day.issues || []).map((issue) => h('li', {},
     h('a', { href: issue.url, target: '_blank', rel: 'noopener noreferrer', text: issue.title })
@@ -1094,7 +1116,12 @@ function renderTimelineDay(day) {
   return h('section', { class: 'tl-day' },
     h('h2', { class: 'tl-date', text: formatDay(day.date) }),
     summaryBox,
-    items.length ? h('ul', { class: 'tl-items' }, items) : null,
+    visibleItems.length ? h('ul', { class: 'tl-items' }, visibleItems) : null,
+    restItems.length
+      ? h('details', { class: 'tl-more' },
+        h('summary', { text: hasModels ? '当天全部 ' + allItems.length + ' 条动态' : '展开其余 ' + restItems.length + ' 条' }),
+        h('ul', { class: 'tl-items' }, restItems))
+      : null,
     issues.length
       ? h('div', { class: 'tl-batch' }, h('h3', { class: 'tl-h3', text: 'The Batch' }), h('ul', {}, issues))
       : null
@@ -1136,6 +1163,7 @@ async function initTimelinePage() {
       h('a', { href: 'space.html?space=' + encodeURIComponent(spaceId), text: '← 返回 ' + (space ? space.name : '资料区') })
     ),
     h('h1', { class: 'detail-title', text: title }),
+    h('p', { class: 'lead', text: '只收模型发布与版本更新；总结里会写清楚变了什么、用起来怎么样。' }),
     h('p', {
       class: 'detail-meta',
       text: data && data.updatedAt

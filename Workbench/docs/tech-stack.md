@@ -181,17 +181,16 @@ py -m http.server 8080 --directory .
 6. **仓库必须公开**（免费 Pages），因此数据文件公开可读。
 7. **测试覆盖有限**：`Workbench/scripts/tests/app.test.js` 用 Node 跑了纯逻辑（筛选/搜索/排序/base64/标签）和数据层（读写、sha、上传、错误翻译）；但浏览器里的点按、弹窗、上传交互仍需人工验证。
 
-## 12. AI 资讯管线（每日自动）
+## 12. AI 模型动态管线（每日自动）
 
-用途：资料区里「Ai资讯」这个内容，每天自动收集并总结 AI 新闻。详见 [`features/feature-timeline.md`](features/feature-timeline.md)。
+用途：资料区里「Ai资讯」这个内容，每天自动收集**模型发布/版本更新**并生成「变了什么 / 用起来 / 适合谁」的总结。详见 [`features/feature-timeline.md`](features/feature-timeline.md)。
 
 ```text
 GitHub Actions（cron，每天 4 次）
    └─ node Workbench/scripts/collect-ai-news.js --item <内容id>
-        ├─ 抓 https://aihot.news/all            → 解析 <article data-item-id> 等
-        ├─ 抓 https://www.deeplearning.ai/the-batch/ → 解析 issue-NNN + 日期
-        ├─ 按北京时区归日、按 id 去重、合并已有数据
-        ├─ 调 AI（OpenAI 兼容 /chat/completions）生成当天总结
+        ├─ GET https://aihot.news/api/v1/items?mode=all&category=ai-models
+        ├─ 按 publishedAt 换算北京时间归日、按 id 去重、与已有数据合并
+        ├─ 调 AI（OpenAI 兼容 /chat/completions）生成当天模型总结
         └─ 写 data/timeline/<内容id>.json
    └─ git commit & push → Pages 重建 → 页面更新
 ```
@@ -200,17 +199,17 @@ GitHub Actions（cron，每天 4 次）
 
 | 项 | 说明 |
 | --- | --- |
-| 为什么不在浏览器里跑 | 两个站点都不允许跨域抓取；AI 密钥也不该出现在浏览器 |
-| 解析方式 | 纯正则，无依赖；aihot 的推文类条目没有 `<h3>`，正文在 `<p><a>` 里，已单独处理 |
-| 一次性可抓多少 | aihot 首页只渲染 40 条，翻页接口未接入；靠每天 4 次累积（单日上限 80 条） |
+| 数据源 | AIHOT 公开 JSON 接口（匿名只读、无需 Key），比抓 HTML 稳；User-Agent 用 `aihot-api/2.0.0` |
+| 只要模型类 | 固定 `category=ai-models`；不发散到行业/政策/观点 |
+| 回填策略 | 首次运行 `window=7d`，之后 `window=24h` |
+| 每条字段 | id / 标题 / 摘要 / 来源 / AIHOT 链接 / 原文链接 / 发布时间 / 评分 / 编辑推荐理由 |
 | AI 接口 | OpenAI 兼容，默认 `https://api.deepseek.com/v1` + `deepseek-chat` |
 | 密钥 | 仓库 Settings → Secrets and variables → Actions → `AI_API_KEY`（RULES 第 9 节第 11 条） |
 | 变量（可选） | `AI_BASE_URL`、`AI_MODEL`、`AI_ITEM_ID` |
-| 没密钥时 | 照常采集、不生成总结（`aiEnabled: false`） |
+| 没密钥时 | 照常采集，只是没有「变了什么/用起来」总结 |
 | AI 失败时 | 只影响当天总结，数据照写，下次运行重试 |
-| 定时精度 | GitHub 定时任务可能延迟几分钟到几十分钟，属平台行为 |
-| 站点发布 | 仍走「分支 + 根目录」，Actions 只负责采集，不参与站点构建 |
-
+| 限流 | 接口建议按 `Cache-Control` 间隔访问；我们的频率（每天 4 次）远低于限制 |
+| 站点发布 | 仍走「分支 + 根目录」，Actions 只负责采集 |
 ## 13. 技术决策记录
 
 | 日期 | 决策 | 理由 |

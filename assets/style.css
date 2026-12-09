@@ -901,6 +901,83 @@ textarea.input {
   border-radius: 10px;
 }
 
+.tl-models {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl-model {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.tl-model:first-child {
+  border-top: 0;
+}
+
+.tl-model-head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.tl-model-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tl-model-link {
+  flex: none;
+  color: var(--accent);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.tl-model-link:hover {
+  text-decoration: underline;
+}
+
+.tl-model-rows {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+}
+
+.tl-model-rows > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.tl-model-rows dt {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tl-model-rows dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tl-more {
+  margin-top: 10px;
+}
+
+.tl-more > summary {
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tl-more > summary:hover {
+  color: var(--text);
+}
+
 /* ---------- 页脚 ---------- */
 
 .site-footer {
