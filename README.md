@@ -4,6 +4,8 @@
 
 > 本文件只做索引：每项一行说明，不展开内容。所有约定与规则见 [RULES.md](RULES.md)。
 
+链接：https://oldlinmiao.github.io/LinApp/
+
 ## 目录结构
 
 | 路径 | 一句话说明 |
