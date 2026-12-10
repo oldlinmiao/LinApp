@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T14:07:00+08:00",
-  "fetchedAt": "2026-12-09T08:13:34.177Z",
+  "updatedAt": "2026-12-10T20:05:00+08:00",
+  "fetchedAt": "2026-12-10T14:21:29.615Z",
   "sources": {
     "leaderboard": "https://aihot.news/leaderboard.md",
     "prices": "https://aihot.news/leaderboard/prices.md"
@@ -12,7 +12,7 @@
       "best": {
         "slug": "claude-fable-5-2",
         "name": "Claude Fable 5.2",
-        "score": 79.8,
+        "score": 79.4,
         "rank": 1,
         "typicalCny": 38.31
       },
@@ -28,7 +28,7 @@
       "best": {
         "slug": "gemini-4-neon",
         "name": "Gemini 4 Neon",
-        "score": 77.5,
+        "score": 77.1,
         "rank": 2,
         "typicalCny": 14.72
       },
@@ -44,9 +44,9 @@
       "best": {
         "slug": "gpt-6-2-astra",
         "name": "GPT-6.2 Astra",
-        "score": 74.7,
+        "score": 74.8,
         "rank": 5,
-        "typicalCny": 39.24
+        "typicalCny": 39.25
       },
       "newest": {
         "slug": "gpt-6-2-astra",
@@ -55,29 +55,13 @@
       }
     },
     {
-      "name": "MiniMax",
-      "count": 4,
-      "best": {
-        "slug": "minimax-m-4",
-        "name": "MiniMax-M4",
-        "score": 68.9,
-        "rank": 15,
-        "typicalCny": 3.21
-      },
-      "newest": {
-        "slug": "minimax-m-4",
-        "name": "MiniMax-M4",
-        "releasedAt": "2026-12-03"
-      }
-    },
-    {
       "name": "Alibaba",
       "count": 6,
       "best": {
         "slug": "qwen-4-max",
         "name": "Qwen4 Max",
-        "score": 68.7,
-        "rank": 16,
+        "score": 68.9,
+        "rank": 15,
         "typicalCny": 5.35
       },
       "newest": {
@@ -87,19 +71,35 @@
       }
     },
     {
+      "name": "MiniMax",
+      "count": 4,
+      "best": {
+        "slug": "minimax-m-4",
+        "name": "MiniMax-M4",
+        "score": 68.8,
+        "rank": 16,
+        "typicalCny": 3.21
+      },
+      "newest": {
+        "slug": "minimax-m-4",
+        "name": "MiniMax-M4",
+        "releasedAt": "2026-12-03"
+      }
+    },
+    {
       "name": "Meta",
-      "count": 7,
+      "count": 8,
       "best": {
         "slug": "muse-wonder",
         "name": "Muse Wonder",
-        "score": 68.2,
+        "score": 68.3,
         "rank": 18,
         "typicalCny": 19.62
       },
       "newest": {
-        "slug": "muse-ember",
-        "name": "Muse Ember",
-        "releasedAt": "2026-11-09"
+        "slug": "muse-ember-1-1",
+        "name": "Muse Ember 1.1",
+        "releasedAt": "2026-12-08"
       }
     },
     {
@@ -108,8 +108,8 @@
       "best": {
         "slug": "kimi-k-3-1-pro",
         "name": "Kimi K3.1 Pro",
-        "score": 68.1,
-        "rank": 19,
+        "score": 67.9,
+        "rank": 20,
         "typicalCny": 10.31
       },
       "newest": {
@@ -119,13 +119,29 @@
       }
     },
     {
+      "name": "Z.ai",
+      "count": 5,
+      "best": {
+        "slug": "glm-5-4",
+        "name": "GLM-5.4",
+        "score": 67.1,
+        "rank": 22,
+        "typicalCny": 5.8
+      },
+      "newest": {
+        "slug": "glm-5-4",
+        "name": "GLM-5.4",
+        "releasedAt": "2026-12-02"
+      }
+    },
+    {
       "name": "Tencent",
       "count": 3,
       "best": {
         "slug": "hy-4",
         "name": "Hy4",
-        "score": 67.1,
-        "rank": 20,
+        "score": 66.5,
+        "rank": 24,
         "typicalCny": 3.21
       },
       "newest": {
@@ -135,29 +151,13 @@
       }
     },
     {
-      "name": "Z.ai",
-      "count": 5,
-      "best": {
-        "slug": "glm-5-4",
-        "name": "GLM-5.4",
-        "score": 66.6,
-        "rank": 22,
-        "typicalCny": 5.8
-      },
-      "newest": {
-        "slug": "glm-5-4",
-        "name": "GLM-5.4",
-        "releasedAt": "2026-11-23"
-      }
-    },
-    {
       "name": "DeepSeek",
       "count": 5,
       "best": {
         "slug": "deepseek-v-4-1-flash-1017",
         "name": "DeepSeek V4.1 Flash 1017",
-        "score": 66,
-        "rank": 24,
+        "score": 66.3,
+        "rank": 25,
         "typicalCny": 0.61
       },
       "newest": {
@@ -172,8 +172,8 @@
       "best": {
         "slug": "amazon-ergo",
         "name": "Amazon Ergo",
-        "score": 64.7,
-        "rank": 26,
+        "score": 64.6,
+        "rank": 28,
         "typicalCny": 3.48
       },
       "newest": {
@@ -188,8 +188,8 @@
       "best": {
         "slug": "grok-4-7",
         "name": "Grok 4.7",
-        "score": 64,
-        "rank": 28,
+        "score": 64.2,
+        "rank": 30,
         "typicalCny": 9.01
       },
       "newest": {
@@ -204,7 +204,7 @@
       "best": {
         "slug": "mimo-v-2-6-pro",
         "name": "MiMo-V2.6-Pro",
-        "score": 62.7,
+        "score": 63.3,
         "rank": 36,
         "typicalCny": 1.22
       },
@@ -220,8 +220,8 @@
       "best": {
         "slug": "inkling-2-small",
         "name": "Inkling 2 Small",
-        "score": 61.9,
-        "rank": 40,
+        "score": 62.7,
+        "rank": 39,
         "typicalCny": 1.21
       },
       "newest": {
@@ -236,7 +236,7 @@
       "best": {
         "slug": "step-5-preview",
         "name": "Step 5 Preview",
-        "score": 60.7,
+        "score": 60.9,
         "rank": 44,
         "typicalCny": 3.89
       },
@@ -252,14 +252,14 @@
       "best": {
         "slug": "mistral-large-4",
         "name": "Mistral Large 4",
-        "score": 55.4,
+        "score": 56.1,
         "rank": 60,
         "typicalCny": 2.66
       },
       "newest": {
         "slug": "mistral-large-4",
         "name": "Mistral Large 4",
-        "releasedAt": "2026-10-06"
+        "releasedAt": "2026-10-29"
       }
     },
     {
@@ -268,8 +268,8 @@
       "best": {
         "slug": "beam-1-0",
         "name": "Beam 1.0",
-        "score": 52,
-        "rank": 67,
+        "score": 51.2,
+        "rank": 70,
         "typicalCny": 0
       },
       "newest": {
@@ -284,8 +284,8 @@
       "best": {
         "slug": "nemotron-3-5-super-vl",
         "name": "Nemotron 3.5 Super VL",
-        "score": 47,
-        "rank": 73,
+        "score": 45.4,
+        "rank": 75,
         "typicalCny": null
       },
       "newest": {
@@ -295,12 +295,12 @@
       }
     },
     {
-      "name": "upstage",
+      "name": "Upstage",
       "count": 1,
       "best": {
         "slug": "solar-pro-4",
         "name": "Solar Pro 4",
-        "score": 44.3,
+        "score": 44.1,
         "rank": 77,
         "typicalCny": 0.74
       },
@@ -318,12 +318,12 @@
       "vendor": "Anthropic",
       "url": "https://aihot.news/leaderboard/claude-fable-5-2",
       "rank": 1,
-      "score": 79.8,
+      "score": 79.4,
       "releasedAt": "2026-11-09",
       "price": {
         "free": false,
-        "inCny": 53.39,
-        "outCny": 266.94,
+        "inCny": 53.4,
+        "outCny": 266.98,
         "inUsd": 8,
         "outUsd": 40,
         "typicalCny": 38.31,
@@ -343,12 +343,12 @@
       "vendor": "Google",
       "url": "https://aihot.news/leaderboard/gemini-4-neon",
       "rank": 2,
-      "score": 77.5,
+      "score": 77.1,
       "releasedAt": "2026-11-18",
       "price": {
         "free": false,
         "inCny": 20.02,
-        "outCny": 100.1,
+        "outCny": 100.12,
         "inUsd": 3,
         "outUsd": 15,
         "typicalCny": 14.72,
@@ -368,12 +368,12 @@
       "vendor": "Google",
       "url": "https://aihot.news/leaderboard/gemini-4-carbon",
       "rank": 3,
-      "score": 76.6,
+      "score": 75.8,
       "releasedAt": "2026-10-28",
       "price": {
         "free": false,
-        "inCny": 26.69,
-        "outCny": 133.47,
+        "inCny": 26.7,
+        "outCny": 133.49,
         "inUsd": 4,
         "outUsd": 20,
         "typicalCny": 19.62,
@@ -391,12 +391,12 @@
       "vendor": "Anthropic",
       "url": "https://aihot.news/leaderboard/claude-opus-5-5",
       "rank": 4,
-      "score": 75.4,
+      "score": 75.6,
       "releasedAt": "2026-09-22",
       "price": {
         "free": false,
-        "inCny": 26.69,
-        "outCny": 133.47,
+        "inCny": 26.7,
+        "outCny": 133.49,
         "inUsd": 4,
         "outUsd": 20,
         "typicalCny": 19.62,
@@ -414,15 +414,15 @@
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-6-2-astra",
       "rank": 5,
-      "score": 74.7,
+      "score": 74.8,
       "releasedAt": "2026-11-17",
       "price": {
         "free": false,
-        "inCny": 53.39,
-        "outCny": 266.94,
+        "inCny": 53.4,
+        "outCny": 266.98,
         "inUsd": 8,
         "outUsd": 40,
-        "typicalCny": 39.24,
+        "typicalCny": 39.25,
         "contextTokens": 1050000
       },
       "tags": [
@@ -439,12 +439,12 @@
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-6-astra",
       "rank": 6,
-      "score": 73.9,
+      "score": 74,
       "releasedAt": "2026-09-03",
       "price": {
         "free": false,
-        "inCny": 66.73,
-        "outCny": 333.68,
+        "inCny": 66.74,
+        "outCny": 333.72,
         "inUsd": 10,
         "outUsd": 50,
         "typicalCny": 51.39,
@@ -457,40 +457,17 @@
       ]
     },
     {
-      "slug": "gpt-6-2-sol",
-      "name": "GPT-6.2 Sol",
-      "vendor": "OpenAI",
-      "url": "https://aihot.news/leaderboard/gpt-6-2-sol",
-      "rank": 7,
-      "score": 73.5,
-      "releasedAt": "2026-11-17",
-      "price": {
-        "free": false,
-        "inCny": 13.35,
-        "outCny": 66.73,
-        "inUsd": 2,
-        "outUsd": 10,
-        "typicalCny": 9.81,
-        "contextTokens": 1050000
-      },
-      "tags": [
-        "第一梯队",
-        "超长上下文",
-        "便宜"
-      ]
-    },
-    {
       "slug": "gemini-4-hydrogen",
       "name": "Gemini 4 Hydrogen",
       "vendor": "Google",
       "url": "https://aihot.news/leaderboard/gemini-4-hydrogen",
-      "rank": 8,
-      "score": 73.1,
+      "rank": 7,
+      "score": 73.3,
       "releasedAt": "2026-11-12",
       "price": {
         "free": false,
         "inCny": 10.01,
-        "outCny": 50.05,
+        "outCny": 50.06,
         "inUsd": 1.5,
         "outUsd": 7.5,
         "typicalCny": 7.36,
@@ -507,16 +484,16 @@
       "name": "Claude Fable 5.1",
       "vendor": "Anthropic",
       "url": "https://aihot.news/leaderboard/claude-fable-5-1",
-      "rank": 9,
-      "score": 73.1,
+      "rank": 8,
+      "score": 73.3,
       "releasedAt": "2026-09-01",
       "price": {
         "free": false,
-        "inCny": 66.73,
-        "outCny": 333.68,
+        "inCny": 66.74,
+        "outCny": 333.72,
         "inUsd": 10,
         "outUsd": 50,
-        "typicalCny": 47.88,
+        "typicalCny": 47.89,
         "contextTokens": 1000000
       },
       "tags": [
@@ -530,17 +507,40 @@
       "name": "Claude Sonnet 5.5",
       "vendor": "Anthropic",
       "url": "https://aihot.news/leaderboard/claude-sonnet-5-5",
-      "rank": 10,
-      "score": 72.6,
+      "rank": 9,
+      "score": 73.2,
       "releasedAt": "2026-09-28",
       "price": {
         "free": false,
         "inCny": 13.35,
-        "outCny": 66.73,
+        "outCny": 66.74,
         "inUsd": 2,
         "outUsd": 10,
         "typicalCny": 9.81,
         "contextTokens": 1000000
+      },
+      "tags": [
+        "第一梯队",
+        "超长上下文",
+        "便宜"
+      ]
+    },
+    {
+      "slug": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "url": "https://aihot.news/leaderboard/gpt-6-2-sol",
+      "rank": 10,
+      "score": 73.2,
+      "releasedAt": "2026-11-17",
+      "price": {
+        "free": false,
+        "inCny": 13.35,
+        "outCny": 66.74,
+        "inUsd": 2,
+        "outUsd": 10,
+        "typicalCny": 9.81,
+        "contextTokens": 1050000
       },
       "tags": [
         "第一梯队",
@@ -554,12 +554,12 @@
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-6-1-sol",
       "rank": 11,
-      "score": 72.2,
+      "score": 72.5,
       "releasedAt": "2026-09-29",
       "price": {
         "free": false,
         "inCny": 13.35,
-        "outCny": 66.73,
+        "outCny": 66.74,
         "inUsd": 2,
         "outUsd": 10,
         "typicalCny": 9.81,
@@ -576,12 +576,12 @@
       "vendor": "Google",
       "url": "https://aihot.news/leaderboard/gemini-4-argon",
       "rank": 12,
-      "score": 72,
+      "score": 71.5,
       "releasedAt": "2026-09-30",
       "price": {
         "free": false,
-        "inCny": 26.69,
-        "outCny": 133.47,
+        "inCny": 26.7,
+        "outCny": 133.49,
         "inUsd": 4,
         "outUsd": 20,
         "typicalCny": 19.62,
@@ -598,15 +598,15 @@
       "vendor": "Anthropic",
       "url": "https://aihot.news/leaderboard/claude-opus-5",
       "rank": 13,
-      "score": 69.8,
+      "score": 70.2,
       "releasedAt": "2026-07-24",
       "price": {
         "free": false,
         "inCny": 33.37,
-        "outCny": 166.84,
+        "outCny": 166.86,
         "inUsd": 5,
         "outUsd": 25,
-        "typicalCny": 25.69,
+        "typicalCny": 25.7,
         "contextTokens": 1000000
       },
       "tags": [
@@ -620,7 +620,7 @@
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-6-1-terra",
       "rank": 14,
-      "score": 69.2,
+      "score": 69.1,
       "releasedAt": "2026-10-26",
       "price": {
         "free": false,
@@ -637,36 +637,12 @@
       ]
     },
     {
-      "slug": "minimax-m-4",
-      "name": "MiniMax-M4",
-      "vendor": "MiniMax",
-      "url": "https://aihot.news/leaderboard/minimax-m-4",
-      "rank": 15,
-      "score": 68.9,
-      "releasedAt": "2026-12-03",
-      "price": {
-        "free": false,
-        "inCny": 5,
-        "outCny": 20,
-        "inUsd": null,
-        "outUsd": null,
-        "typicalCny": 3.21,
-        "contextTokens": 1000000
-      },
-      "tags": [
-        "超长上下文",
-        "便宜",
-        "厂商最强",
-        "最新发布"
-      ]
-    },
-    {
       "slug": "qwen-4-max",
       "name": "Qwen4 Max",
       "vendor": "Alibaba",
       "url": "https://aihot.news/leaderboard/qwen-4-max",
-      "rank": 16,
-      "score": 68.7,
+      "rank": 15,
+      "score": 68.9,
       "releasedAt": "2026-11-16",
       "price": {
         "free": false,
@@ -685,17 +661,41 @@
       ]
     },
     {
+      "slug": "minimax-m-4",
+      "name": "MiniMax-M4",
+      "vendor": "MiniMax",
+      "url": "https://aihot.news/leaderboard/minimax-m-4",
+      "rank": 16,
+      "score": 68.8,
+      "releasedAt": "2026-12-03",
+      "price": {
+        "free": false,
+        "inCny": 5,
+        "outCny": 20,
+        "inUsd": null,
+        "outUsd": null,
+        "typicalCny": 3.21,
+        "contextTokens": 1000000
+      },
+      "tags": [
+        "超长上下文",
+        "便宜",
+        "厂商最强",
+        "最新发布"
+      ]
+    },
+    {
       "slug": "claude-fable-5",
       "name": "Claude Fable 5",
       "vendor": "Anthropic",
       "url": "https://aihot.news/leaderboard/claude-fable-5",
       "rank": 17,
-      "score": 68.7,
+      "score": 68.8,
       "releasedAt": "2026-06-09",
       "price": {
         "free": false,
-        "inCny": 66.73,
-        "outCny": 333.68,
+        "inCny": 66.74,
+        "outCny": 333.72,
         "inUsd": 10,
         "outUsd": 50,
         "typicalCny": 51.39,
@@ -712,12 +712,12 @@
       "vendor": "Meta",
       "url": "https://aihot.news/leaderboard/muse-wonder",
       "rank": 18,
-      "score": 68.2,
+      "score": 68.3,
       "releasedAt": "2026-10-12",
       "price": {
         "free": false,
-        "inCny": 26.69,
-        "outCny": 133.47,
+        "inCny": 26.7,
+        "outCny": 133.49,
         "inUsd": 4,
         "outUsd": 20,
         "typicalCny": 19.62,
@@ -730,12 +730,34 @@
       ]
     },
     {
+      "slug": "muse-ember-1-1",
+      "name": "Muse Ember 1.1",
+      "vendor": "Meta",
+      "url": "https://aihot.news/leaderboard/muse-ember-1-1",
+      "rank": 19,
+      "score": 68.3,
+      "releasedAt": "2026-12-08",
+      "price": {
+        "free": false,
+        "inCny": 0.47,
+        "outCny": 2.34,
+        "inUsd": 0.07,
+        "outUsd": 0.35,
+        "typicalCny": 0.34,
+        "contextTokens": null
+      },
+      "tags": [
+        "很便宜",
+        "最新发布"
+      ]
+    },
+    {
       "slug": "kimi-k-3-1-pro",
       "name": "Kimi K3.1 Pro",
       "vendor": "Moonshot AI",
       "url": "https://aihot.news/leaderboard/kimi-k-3-1-pro",
-      "rank": 19,
-      "score": 68.1,
+      "rank": 20,
+      "score": 67.9,
       "releasedAt": "2026-10-23",
       "price": {
         "free": false,
@@ -754,40 +776,17 @@
       ]
     },
     {
-      "slug": "hy-4",
-      "name": "Hy4",
-      "vendor": "Tencent",
-      "url": "https://aihot.news/leaderboard/hy-4",
-      "rank": 20,
-      "score": 67.1,
-      "releasedAt": "2026-11-04",
-      "price": {
-        "free": false,
-        "inCny": 6,
-        "outCny": 18,
-        "inUsd": null,
-        "outUsd": null,
-        "typicalCny": 3.21,
-        "contextTokens": 1049000
-      },
-      "tags": [
-        "超长上下文",
-        "便宜",
-        "厂商最强"
-      ]
-    },
-    {
       "slug": "gpt-5-6-sol",
       "name": "GPT-5.6 Sol",
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-5-6-sol",
       "rank": 21,
-      "score": 67.1,
+      "score": 67.7,
       "releasedAt": "2026-07-09",
       "price": {
         "free": false,
         "inCny": 33.37,
-        "outCny": 200.2,
+        "outCny": 200.23,
         "inUsd": 5,
         "outUsd": 30,
         "typicalCny": 29.03,
@@ -804,8 +803,8 @@
       "vendor": "Z.ai",
       "url": "https://aihot.news/leaderboard/glm-5-4",
       "rank": 22,
-      "score": 66.6,
-      "releasedAt": "2026-11-23",
+      "score": 67.1,
+      "releasedAt": "2026-12-02",
       "price": {
         "free": false,
         "inCny": 8,
@@ -828,12 +827,12 @@
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-6-sol",
       "rank": 23,
-      "score": 66.5,
+      "score": 67,
       "releasedAt": "2026-09-22",
       "price": {
         "free": false,
         "inCny": 13.35,
-        "outCny": 66.73,
+        "outCny": 66.74,
         "inUsd": 2,
         "outUsd": 10,
         "typicalCny": 10.28,
@@ -845,12 +844,35 @@
       ]
     },
     {
+      "slug": "hy-4",
+      "name": "Hy4",
+      "vendor": "Tencent",
+      "url": "https://aihot.news/leaderboard/hy-4",
+      "rank": 24,
+      "score": 66.5,
+      "releasedAt": "2026-11-03",
+      "price": {
+        "free": false,
+        "inCny": 6,
+        "outCny": 18,
+        "inUsd": null,
+        "outUsd": null,
+        "typicalCny": 3.21,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "便宜",
+        "厂商最强"
+      ]
+    },
+    {
       "slug": "deepseek-v-4-1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
       "vendor": "DeepSeek",
       "url": "https://aihot.news/leaderboard/deepseek-v-4-1-flash-1017",
-      "rank": 24,
-      "score": 66,
+      "rank": 25,
+      "score": 66.3,
       "releasedAt": "2026-10-17",
       "price": {
         "free": false,
@@ -873,7 +895,7 @@
       "name": "Muse Ember",
       "vendor": "Meta",
       "url": "https://aihot.news/leaderboard/muse-ember",
-      "rank": 25,
+      "rank": 26,
       "score": 65.5,
       "releasedAt": "2026-11-09",
       "price": {
@@ -887,8 +909,29 @@
       },
       "tags": [
         "超长上下文",
-        "很便宜",
-        "最新发布"
+        "很便宜"
+      ]
+    },
+    {
+      "slug": "muse-spark-1-3",
+      "name": "Muse Spark 1.3",
+      "vendor": "Meta",
+      "url": "https://aihot.news/leaderboard/muse-spark-1-3",
+      "rank": 27,
+      "score": 64.7,
+      "releasedAt": "2026-09-02",
+      "price": {
+        "free": false,
+        "inCny": 8.34,
+        "outCny": 28.37,
+        "inUsd": 1.25,
+        "outUsd": 4.25,
+        "typicalCny": 5.21,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "便宜"
       ]
     },
     {
@@ -896,8 +939,8 @@
       "name": "Amazon Ergo",
       "vendor": "Amazon",
       "url": "https://aihot.news/leaderboard/amazon-ergo",
-      "rank": 26,
-      "score": 64.7,
+      "rank": 28,
+      "score": 64.6,
       "releasedAt": "2026-12-01",
       "price": {
         "free": false,
@@ -916,57 +959,12 @@
       ]
     },
     {
-      "slug": "muse-spark-1-3",
-      "name": "Muse Spark 1.3",
-      "vendor": "Meta",
-      "url": "https://aihot.news/leaderboard/muse-spark-1-3",
-      "rank": 27,
-      "score": 64.3,
-      "releasedAt": "2026-09-02",
-      "price": {
-        "free": false,
-        "inCny": 8.34,
-        "outCny": 28.36,
-        "inUsd": 1.25,
-        "outUsd": 4.25,
-        "typicalCny": 5.21,
-        "contextTokens": 1049000
-      },
-      "tags": [
-        "超长上下文",
-        "便宜"
-      ]
-    },
-    {
-      "slug": "grok-4-7",
-      "name": "Grok 4.7",
-      "vendor": "xAI",
-      "url": "https://aihot.news/leaderboard/grok-4-7",
-      "rank": 28,
-      "score": 64,
-      "releasedAt": "2026-09-21",
-      "price": {
-        "free": false,
-        "inCny": 13.35,
-        "outCny": 40.04,
-        "inUsd": 2,
-        "outUsd": 6,
-        "typicalCny": 9.01,
-        "contextTokens": 500000
-      },
-      "tags": [
-        "便宜",
-        "厂商最强",
-        "最新发布"
-      ]
-    },
-    {
       "slug": "glm-5-3",
       "name": "GLM-5.3",
       "vendor": "Z.ai",
       "url": "https://aihot.news/leaderboard/glm-5-3",
       "rank": 29,
-      "score": 63.9,
+      "score": 64.3,
       "releasedAt": "2026-08-18",
       "price": {
         "free": false,
@@ -983,25 +981,26 @@
       ]
     },
     {
-      "slug": "gemini-3-8-flash",
-      "name": "Gemini 3.8 Flash",
-      "vendor": "Google",
-      "url": "https://aihot.news/leaderboard/gemini-3-8-flash",
+      "slug": "grok-4-7",
+      "name": "Grok 4.7",
+      "vendor": "xAI",
+      "url": "https://aihot.news/leaderboard/grok-4-7",
       "rank": 30,
-      "score": 63.7,
-      "releasedAt": "2026-09-02",
+      "score": 64.2,
+      "releasedAt": "2026-09-21",
       "price": {
         "free": false,
-        "inCny": 10.01,
-        "outCny": 50.05,
-        "inUsd": 1.5,
-        "outUsd": 7.5,
-        "typicalCny": 7.71,
-        "contextTokens": 1049000
+        "inCny": 13.35,
+        "outCny": 40.05,
+        "inUsd": 2,
+        "outUsd": 6,
+        "typicalCny": 9.01,
+        "contextTokens": 500000
       },
       "tags": [
-        "超长上下文",
-        "便宜"
+        "便宜",
+        "厂商最强",
+        "最新发布"
       ]
     },
     {
@@ -1010,8 +1009,8 @@
       "vendor": "Alibaba",
       "url": "https://aihot.news/leaderboard/qwen-3-8-max-0902",
       "rank": 31,
-      "score": 63.5,
-      "releasedAt": "2026-09-01",
+      "score": 64.1,
+      "releasedAt": "2026-09-02",
       "price": {
         "free": false,
         "inCny": 12,
@@ -1027,13 +1026,57 @@
       ]
     },
     {
+      "slug": "gpt-5-5",
+      "name": "GPT-5.5",
+      "vendor": "OpenAI",
+      "url": "https://aihot.news/leaderboard/gpt-5-5",
+      "rank": 32,
+      "score": 63.5,
+      "releasedAt": "2026-04-23",
+      "price": {
+        "free": false,
+        "inCny": 33.37,
+        "outCny": 200.23,
+        "inUsd": 5,
+        "outUsd": 30,
+        "typicalCny": 29.03,
+        "contextTokens": 1050000
+      },
+      "tags": [
+        "超长上下文",
+        "中等价"
+      ]
+    },
+    {
+      "slug": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "vendor": "Google",
+      "url": "https://aihot.news/leaderboard/gemini-3-8-flash",
+      "rank": 33,
+      "score": 63.5,
+      "releasedAt": "2026-09-02",
+      "price": {
+        "free": false,
+        "inCny": 10.01,
+        "outCny": 50.06,
+        "inUsd": 1.5,
+        "outUsd": 7.5,
+        "typicalCny": 7.71,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "便宜"
+      ]
+    },
+    {
       "slug": "qwen-3-8-max",
       "name": "Qwen3.8 Max",
       "vendor": "Alibaba",
       "url": "https://aihot.news/leaderboard/qwen-3-8-max",
-      "rank": 32,
-      "score": 63.1,
-      "releasedAt": "2026-07-19",
+      "rank": 34,
+      "score": 63.5,
+      "releasedAt": "2026-08-03",
       "price": {
         "free": false,
         "inCny": 12,
@@ -1053,8 +1096,8 @@
       "name": "Claude Haiku 5.5",
       "vendor": "Anthropic",
       "url": "https://aihot.news/leaderboard/claude-haiku-5-5",
-      "rank": 33,
-      "score": 63,
+      "rank": 35,
+      "score": 63.4,
       "releasedAt": "2026-10-07",
       "price": {
         "free": false,
@@ -1071,56 +1114,12 @@
       ]
     },
     {
-      "slug": "gpt-5-5",
-      "name": "GPT-5.5",
-      "vendor": "OpenAI",
-      "url": "https://aihot.news/leaderboard/gpt-5-5",
-      "rank": 34,
-      "score": 63,
-      "releasedAt": "2026-04-23",
-      "price": {
-        "free": false,
-        "inCny": 33.37,
-        "outCny": 200.2,
-        "inUsd": 5,
-        "outUsd": 30,
-        "typicalCny": 29.03,
-        "contextTokens": 1050000
-      },
-      "tags": [
-        "超长上下文",
-        "中等价"
-      ]
-    },
-    {
-      "slug": "kimi-k-3",
-      "name": "Kimi K3",
-      "vendor": "Moonshot AI",
-      "url": "https://aihot.news/leaderboard/kimi-k-3",
-      "rank": 35,
-      "score": 62.8,
-      "releasedAt": "2026-07-16",
-      "price": {
-        "free": false,
-        "inCny": 20,
-        "outCny": 100,
-        "inUsd": null,
-        "outUsd": null,
-        "typicalCny": 15.4,
-        "contextTokens": 1049000
-      },
-      "tags": [
-        "超长上下文",
-        "中等价"
-      ]
-    },
-    {
       "slug": "mimo-v-2-6-pro",
       "name": "MiMo-V2.6-Pro",
       "vendor": "Xiaomi",
       "url": "https://aihot.news/leaderboard/mimo-v-2-6-pro",
       "rank": 36,
-      "score": 62.7,
+      "score": 63.3,
       "releasedAt": "2026-09-21",
       "price": {
         "free": false,
@@ -1144,12 +1143,12 @@
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-5-6-terra",
       "rank": 37,
-      "score": 62.3,
+      "score": 63,
       "releasedAt": "2026-07-09",
       "price": {
         "free": false,
         "inCny": 13.35,
-        "outCny": 80.08,
+        "outCny": 80.09,
         "inUsd": 2,
         "outUsd": 12,
         "typicalCny": 11.61,
@@ -1161,21 +1160,21 @@
       ]
     },
     {
-      "slug": "claude-opus-4-8",
-      "name": "Claude Opus 4.8",
-      "vendor": "Anthropic",
-      "url": "https://aihot.news/leaderboard/claude-opus-4-8",
+      "slug": "kimi-k-3",
+      "name": "Kimi K3",
+      "vendor": "Moonshot AI",
+      "url": "https://aihot.news/leaderboard/kimi-k-3",
       "rank": 38,
-      "score": 62.3,
-      "releasedAt": "2026-05-28",
+      "score": 62.8,
+      "releasedAt": "2026-07-16",
       "price": {
         "free": false,
-        "inCny": 33.37,
-        "outCny": 166.84,
-        "inUsd": 5,
-        "outUsd": 25,
-        "typicalCny": 25.69,
-        "contextTokens": 1000000
+        "inCny": 20,
+        "outCny": 100,
+        "inUsd": null,
+        "outUsd": null,
+        "typicalCny": 15.4,
+        "contextTokens": 1049000
       },
       "tags": [
         "超长上下文",
@@ -1183,34 +1182,12 @@
       ]
     },
     {
-      "slug": "hy-4-preview",
-      "name": "Hy 4 Preview",
-      "vendor": "Tencent",
-      "url": "https://aihot.news/leaderboard/hy-4-preview",
-      "rank": 39,
-      "score": 62.1,
-      "releasedAt": "2026-08-28",
-      "price": {
-        "free": false,
-        "inCny": 6,
-        "outCny": 18,
-        "inUsd": null,
-        "outUsd": null,
-        "typicalCny": 3.21,
-        "contextTokens": 1049000
-      },
-      "tags": [
-        "超长上下文",
-        "便宜"
-      ]
-    },
-    {
       "slug": "inkling-2-small",
       "name": "Inkling 2 Small",
       "vendor": "Thinking Machines Lab",
       "url": "https://aihot.news/leaderboard/inkling-2-small",
-      "rank": 40,
-      "score": 61.9,
+      "rank": 39,
+      "score": 62.7,
       "releasedAt": "2026-11-05",
       "price": {
         "free": false,
@@ -1233,8 +1210,8 @@
       "name": "DeepSeek V4.1 Flash",
       "vendor": "DeepSeek",
       "url": "https://aihot.news/leaderboard/deepseek-v-4-1-flash",
-      "rank": 41,
-      "score": 61.9,
+      "rank": 40,
+      "score": 62.7,
       "releasedAt": "2026-09-10",
       "price": {
         "free": false,
@@ -1251,17 +1228,39 @@
       ]
     },
     {
+      "slug": "hy-4-preview",
+      "name": "Hy 4 Preview",
+      "vendor": "Tencent",
+      "url": "https://aihot.news/leaderboard/hy-4-preview",
+      "rank": 41,
+      "score": 62.4,
+      "releasedAt": "2026-08-28",
+      "price": {
+        "free": false,
+        "inCny": 6,
+        "outCny": 18,
+        "inUsd": null,
+        "outUsd": null,
+        "typicalCny": 3.21,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "便宜"
+      ]
+    },
+    {
       "slug": "grok-4-6",
       "name": "Grok 4.6",
       "vendor": "xAI",
       "url": "https://aihot.news/leaderboard/grok-4-6",
       "rank": 42,
-      "score": 61.9,
+      "score": 62.3,
       "releasedAt": "2026-08-12",
       "price": {
         "free": false,
         "inCny": 13.35,
-        "outCny": 40.04,
+        "outCny": 40.05,
         "inUsd": 2,
         "outUsd": 6,
         "typicalCny": 9.01,
@@ -1272,25 +1271,25 @@
       ]
     },
     {
-      "slug": "gemini-3-7-flash",
-      "name": "Gemini 3.7 Flash",
-      "vendor": "Google",
-      "url": "https://aihot.news/leaderboard/gemini-3-7-flash",
+      "slug": "claude-opus-4-8",
+      "name": "Claude Opus 4.8",
+      "vendor": "Anthropic",
+      "url": "https://aihot.news/leaderboard/claude-opus-4-8",
       "rank": 43,
-      "score": 61.4,
-      "releasedAt": "2026-08-13",
+      "score": 62.2,
+      "releasedAt": "2026-05-28",
       "price": {
         "free": false,
-        "inCny": 10.01,
-        "outCny": 50.05,
-        "inUsd": 1.5,
-        "outUsd": 7.5,
-        "typicalCny": 7.71,
-        "contextTokens": 1049000
+        "inCny": 33.37,
+        "outCny": 166.86,
+        "inUsd": 5,
+        "outUsd": 25,
+        "typicalCny": 25.7,
+        "contextTokens": 1000000
       },
       "tags": [
         "超长上下文",
-        "便宜"
+        "中等价"
       ]
     },
     {
@@ -1299,7 +1298,7 @@
       "vendor": "StepFun",
       "url": "https://aihot.news/leaderboard/step-5-preview",
       "rank": 44,
-      "score": 60.7,
+      "score": 60.9,
       "releasedAt": "2026-11-30",
       "price": {
         "free": false,
@@ -1318,12 +1317,55 @@
       ]
     },
     {
+      "slug": "gemini-3-7-flash",
+      "name": "Gemini 3.7 Flash",
+      "vendor": "Google",
+      "url": "https://aihot.news/leaderboard/gemini-3-7-flash",
+      "rank": 45,
+      "score": 60.9,
+      "releasedAt": "2026-08-13",
+      "price": {
+        "free": false,
+        "inCny": 10.01,
+        "outCny": 50.06,
+        "inUsd": 1.5,
+        "outUsd": 7.5,
+        "typicalCny": 7.71,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "便宜"
+      ]
+    },
+    {
+      "slug": "qwen-3-8-flash-next",
+      "name": "Qwen3.8 Flash Next",
+      "vendor": "Alibaba",
+      "url": "https://aihot.news/leaderboard/qwen-3-8-flash-next",
+      "rank": 46,
+      "score": 60.9,
+      "releasedAt": "2026-08-26",
+      "price": {
+        "free": false,
+        "inCny": 0.8,
+        "outCny": 2.7,
+        "inUsd": null,
+        "outUsd": null,
+        "typicalCny": 0.5,
+        "contextTokens": null
+      },
+      "tags": [
+        "很便宜"
+      ]
+    },
+    {
       "slug": "minimax-m-3-1-flash",
       "name": "MiniMax-M3.1-Flash",
       "vendor": "MiniMax",
       "url": "https://aihot.news/leaderboard/minimax-m-3-1-flash",
-      "rank": 45,
-      "score": 59.8,
+      "rank": 47,
+      "score": 60.3,
       "releasedAt": "2026-10-19",
       "price": {
         "free": false,
@@ -1340,33 +1382,12 @@
       ]
     },
     {
-      "slug": "qwen-3-8-flash-next",
-      "name": "Qwen3.8 Flash Next",
-      "vendor": "Alibaba",
-      "url": "https://aihot.news/leaderboard/qwen-3-8-flash-next",
-      "rank": 46,
-      "score": 59.7,
-      "releasedAt": "2026-08-26",
-      "price": {
-        "free": false,
-        "inCny": 0.8,
-        "outCny": 2.7,
-        "inUsd": null,
-        "outUsd": null,
-        "typicalCny": 0.5,
-        "contextTokens": null
-      },
-      "tags": [
-        "很便宜"
-      ]
-    },
-    {
       "slug": "glm-5-3-flash",
       "name": "GLM-5.3 Flash",
       "vendor": "Z.ai",
       "url": "https://aihot.news/leaderboard/glm-5-3-flash",
-      "rank": 47,
-      "score": 59.5,
+      "rank": 48,
+      "score": 60.2,
       "releasedAt": "2026-08-26",
       "price": {
         "free": false,
@@ -1387,8 +1408,8 @@
       "name": "DeepSeek V4 Pro 0813",
       "vendor": "DeepSeek",
       "url": "https://aihot.news/leaderboard/deepseek-v-4-pro-20260813",
-      "rank": 48,
-      "score": 59,
+      "rank": 49,
+      "score": 59.8,
       "releasedAt": "2026-08-13",
       "price": {
         "free": false,
@@ -1405,12 +1426,34 @@
       ]
     },
     {
+      "slug": "mimo-v-2-6-flash",
+      "name": "MiMo V 2.6 Flash",
+      "vendor": "Xiaomi",
+      "url": "https://aihot.news/leaderboard/mimo-v-2-6-flash",
+      "rank": 50,
+      "score": 59.7,
+      "releasedAt": "2026-09-21",
+      "price": {
+        "free": false,
+        "inCny": 1,
+        "outCny": 2,
+        "inUsd": null,
+        "outUsd": null,
+        "typicalCny": 0.41,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "很便宜"
+      ]
+    },
+    {
       "slug": "gpt-6-luna",
       "name": "GPT-6 Luna",
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-6-luna",
-      "rank": 49,
-      "score": 59,
+      "rank": 51,
+      "score": 59.5,
       "releasedAt": "2026-09-22",
       "price": {
         "free": false,
@@ -1431,8 +1474,8 @@
       "name": "hy4-flash",
       "vendor": "Tencent",
       "url": "https://aihot.news/leaderboard/hy-4-flash",
-      "rank": 50,
-      "score": 59,
+      "rank": 52,
+      "score": 59.4,
       "releasedAt": "2026-11-16",
       "price": {
         "free": false,
@@ -1450,39 +1493,17 @@
       ]
     },
     {
-      "slug": "muse-spark-1-2",
-      "name": "Muse Spark 1.2",
-      "vendor": "Meta",
-      "url": "https://aihot.news/leaderboard/muse-spark-1-2",
-      "rank": 51,
-      "score": 58.8,
-      "releasedAt": "2026-08-05",
-      "price": {
-        "free": false,
-        "inCny": 8.34,
-        "outCny": 28.36,
-        "inUsd": 1.25,
-        "outUsd": 4.25,
-        "typicalCny": 5.21,
-        "contextTokens": 1049000
-      },
-      "tags": [
-        "超长上下文",
-        "便宜"
-      ]
-    },
-    {
       "slug": "claude-sonnet-5",
       "name": "Claude Sonnet 5",
       "vendor": "Anthropic",
       "url": "https://aihot.news/leaderboard/claude-sonnet-5",
-      "rank": 52,
-      "score": 58.7,
+      "rank": 53,
+      "score": 58.9,
       "releasedAt": "2026-06-30",
       "price": {
         "free": false,
         "inCny": 13.35,
-        "outCny": 66.73,
+        "outCny": 66.74,
         "inUsd": 2,
         "outUsd": 10,
         "typicalCny": 10.28,
@@ -1494,60 +1515,17 @@
       ]
     },
     {
-      "slug": "mimo-v-2-6-flash",
-      "name": "MiMo V 2.6 Flash",
-      "vendor": "Xiaomi",
-      "url": "https://aihot.news/leaderboard/mimo-v-2-6-flash",
-      "rank": 53,
-      "score": 58.6,
-      "releasedAt": "2026-09-21",
-      "price": {
-        "free": false,
-        "inCny": 1,
-        "outCny": 2,
-        "inUsd": null,
-        "outUsd": null,
-        "typicalCny": 0.41,
-        "contextTokens": 1049000
-      },
-      "tags": [
-        "超长上下文",
-        "很便宜"
-      ]
-    },
-    {
-      "slug": "grok-4-5",
-      "name": "Grok 4.5",
-      "vendor": "xAI",
-      "url": "https://aihot.news/leaderboard/grok-4-5",
-      "rank": 54,
-      "score": 58.1,
-      "releasedAt": "2026-07-08",
-      "price": {
-        "free": false,
-        "inCny": 13.35,
-        "outCny": 40.04,
-        "inUsd": 2,
-        "outUsd": 6,
-        "typicalCny": 8.07,
-        "contextTokens": 500000
-      },
-      "tags": [
-        "便宜"
-      ]
-    },
-    {
-      "slug": "muse-spark-1-1",
-      "name": "Muse Spark 1.1",
+      "slug": "muse-spark-1-2",
+      "name": "Muse Spark 1.2",
       "vendor": "Meta",
-      "url": "https://aihot.news/leaderboard/muse-spark-1-1",
-      "rank": 55,
-      "score": 57.7,
-      "releasedAt": "2026-07-09",
+      "url": "https://aihot.news/leaderboard/muse-spark-1-2",
+      "rank": 54,
+      "score": 58.6,
+      "releasedAt": "2026-08-05",
       "price": {
         "free": false,
         "inCny": 8.34,
-        "outCny": 28.36,
+        "outCny": 28.37,
         "inUsd": 1.25,
         "outUsd": 4.25,
         "typicalCny": 5.21,
@@ -1563,8 +1541,8 @@
       "name": "DeepSeek V4 Flash 0731",
       "vendor": "DeepSeek",
       "url": "https://aihot.news/leaderboard/deepseek-v-4-flash-20260731",
-      "rank": 56,
-      "score": 56.8,
+      "rank": 55,
+      "score": 57.9,
       "releasedAt": "2026-07-31",
       "price": {
         "free": false,
@@ -1581,12 +1559,55 @@
       ]
     },
     {
+      "slug": "grok-4-5",
+      "name": "Grok 4.5",
+      "vendor": "xAI",
+      "url": "https://aihot.news/leaderboard/grok-4-5",
+      "rank": 56,
+      "score": 57.8,
+      "releasedAt": "2026-07-08",
+      "price": {
+        "free": false,
+        "inCny": 13.35,
+        "outCny": 40.05,
+        "inUsd": 2,
+        "outUsd": 6,
+        "typicalCny": 8.08,
+        "contextTokens": 500000
+      },
+      "tags": [
+        "便宜"
+      ]
+    },
+    {
+      "slug": "muse-spark-1-1",
+      "name": "Muse Spark 1.1",
+      "vendor": "Meta",
+      "url": "https://aihot.news/leaderboard/muse-spark-1-1",
+      "rank": 57,
+      "score": 57.4,
+      "releasedAt": "2026-07-09",
+      "price": {
+        "free": false,
+        "inCny": 8.34,
+        "outCny": 28.37,
+        "inUsd": 1.25,
+        "outUsd": 4.25,
+        "typicalCny": 5.21,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "便宜"
+      ]
+    },
+    {
       "slug": "gpt-5-6-luna",
       "name": "GPT-5.6 Luna",
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-5-6-luna",
-      "rank": 57,
-      "score": 56.2,
+      "rank": 58,
+      "score": 57,
       "releasedAt": "2026-07-09",
       "price": {
         "free": false,
@@ -1607,8 +1628,8 @@
       "name": "Muse Spark Open",
       "vendor": "Meta",
       "url": "https://aihot.news/leaderboard/muse-spark-open",
-      "rank": 58,
-      "score": 56.2,
+      "rank": 59,
+      "score": 56.5,
       "releasedAt": "2026-10-15",
       "price": {
         "free": false,
@@ -1622,39 +1643,17 @@
       "tags": []
     },
     {
-      "slug": "gemini-3-6-flash",
-      "name": "Gemini 3.6 Flash",
-      "vendor": "Google",
-      "url": "https://aihot.news/leaderboard/gemini-3-6-flash",
-      "rank": 59,
-      "score": 56.1,
-      "releasedAt": "2026-07-21",
-      "price": {
-        "free": false,
-        "inCny": 10.01,
-        "outCny": 50.05,
-        "inUsd": 1.5,
-        "outUsd": 7.5,
-        "typicalCny": 7.71,
-        "contextTokens": 1049000
-      },
-      "tags": [
-        "超长上下文",
-        "便宜"
-      ]
-    },
-    {
       "slug": "mistral-large-4",
       "name": "Mistral Large 4",
       "vendor": "Mistral AI",
       "url": "https://aihot.news/leaderboard/mistral-large-4",
       "rank": 60,
-      "score": 55.4,
-      "releasedAt": "2026-10-06",
+      "score": 56.1,
+      "releasedAt": "2026-10-29",
       "price": {
         "free": false,
         "inCny": 4.67,
-        "outCny": 14.01,
+        "outCny": 14.02,
         "inUsd": 0.7,
         "outUsd": 2.1,
         "typicalCny": 2.66,
@@ -1672,15 +1671,37 @@
       "vendor": "Google",
       "url": "https://aihot.news/leaderboard/gemini-3-5-flash",
       "rank": 61,
-      "score": 55.3,
+      "score": 56,
       "releasedAt": "2026-05-19",
       "price": {
         "free": false,
         "inCny": 10.01,
-        "outCny": 60.06,
+        "outCny": 60.07,
         "inUsd": 1.5,
         "outUsd": 9,
         "typicalCny": 8.71,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "便宜"
+      ]
+    },
+    {
+      "slug": "gemini-3-6-flash",
+      "name": "Gemini 3.6 Flash",
+      "vendor": "Google",
+      "url": "https://aihot.news/leaderboard/gemini-3-6-flash",
+      "rank": 62,
+      "score": 55.9,
+      "releasedAt": "2026-07-21",
+      "price": {
+        "free": false,
+        "inCny": 10.01,
+        "outCny": 50.06,
+        "inUsd": 1.5,
+        "outUsd": 7.5,
+        "typicalCny": 7.71,
         "contextTokens": 1049000
       },
       "tags": [
@@ -1693,8 +1714,8 @@
       "name": "GLM-5.2",
       "vendor": "Z.ai",
       "url": "https://aihot.news/leaderboard/glm-5-2",
-      "rank": 62,
-      "score": 54.1,
+      "rank": 63,
+      "score": 53.7,
       "releasedAt": "2026-06-16",
       "price": {
         "free": false,
@@ -1711,55 +1732,12 @@
       ]
     },
     {
-      "slug": "gemini-3-1-pro-preview",
-      "name": "Gemini 3.1 Pro Preview",
-      "vendor": "Google",
-      "url": "https://aihot.news/leaderboard/gemini-3-1-pro-preview",
-      "rank": 63,
-      "score": 54,
-      "releasedAt": "2026-02-19",
-      "price": {
-        "free": false,
-        "inCny": 13.35,
-        "outCny": 80.08,
-        "inUsd": 2,
-        "outUsd": 12,
-        "typicalCny": 11.61,
-        "contextTokens": 1049000
-      },
-      "tags": [
-        "超长上下文",
-        "中等价"
-      ]
-    },
-    {
-      "slug": "deepseek-v-4-pro-preview",
-      "name": "DeepSeek V4 Pro Preview",
-      "vendor": "DeepSeek",
-      "url": "https://aihot.news/leaderboard/deepseek-v-4-pro-preview",
-      "rank": 64,
-      "score": 53.1,
-      "releasedAt": "2026-04-24",
-      "price": {
-        "free": false,
-        "inCny": 3,
-        "outCny": 6,
-        "inUsd": null,
-        "outUsd": null,
-        "typicalCny": 1.22,
-        "contextTokens": null
-      },
-      "tags": [
-        "很便宜"
-      ]
-    },
-    {
       "slug": "qwen-3-8-27-b",
       "name": "Qwen3.8-27B",
       "vendor": "Alibaba",
       "url": "https://aihot.news/leaderboard/qwen-3-8-27-b",
-      "rank": 65,
-      "score": 52.4,
+      "rank": 64,
+      "score": 53.7,
       "releasedAt": "2026-08-14",
       "price": {
         "free": false,
@@ -1776,11 +1754,76 @@
       ]
     },
     {
+      "slug": "deepseek-v-4-pro-preview",
+      "name": "DeepSeek V4 Pro Preview",
+      "vendor": "DeepSeek",
+      "url": "https://aihot.news/leaderboard/deepseek-v-4-pro-preview",
+      "rank": 65,
+      "score": 53.5,
+      "releasedAt": "2026-08-13",
+      "price": {
+        "free": false,
+        "inCny": 3,
+        "outCny": 6,
+        "inUsd": null,
+        "outUsd": null,
+        "typicalCny": 1.22,
+        "contextTokens": null
+      },
+      "tags": [
+        "很便宜"
+      ]
+    },
+    {
+      "slug": "gemini-3-1-pro-preview",
+      "name": "Gemini 3.1 Pro Preview",
+      "vendor": "Google",
+      "url": "https://aihot.news/leaderboard/gemini-3-1-pro-preview",
+      "rank": 66,
+      "score": 53.4,
+      "releasedAt": "2026-02-19",
+      "price": {
+        "free": false,
+        "inCny": 13.35,
+        "outCny": 80.09,
+        "inUsd": 2,
+        "outUsd": 12,
+        "typicalCny": 11.61,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "中等价"
+      ]
+    },
+    {
+      "slug": "claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "vendor": "Anthropic",
+      "url": "https://aihot.news/leaderboard/claude-sonnet-4-6",
+      "rank": 67,
+      "score": 52.4,
+      "releasedAt": "2026-02-17",
+      "price": {
+        "free": false,
+        "inCny": 20.02,
+        "outCny": 100.12,
+        "inUsd": 3,
+        "outUsd": 15,
+        "typicalCny": 15.42,
+        "contextTokens": 1000000
+      },
+      "tags": [
+        "超长上下文",
+        "中等价"
+      ]
+    },
+    {
       "slug": "qwen-3-7-max",
       "name": "Qwen3.7 Max",
       "vendor": "Alibaba",
       "url": "https://aihot.news/leaderboard/qwen-3-7-max",
-      "rank": 66,
+      "rank": 68,
       "score": 52.4,
       "releasedAt": "2026-05-19",
       "price": {
@@ -1798,12 +1841,34 @@
       ]
     },
     {
+      "slug": "minimax-m-3",
+      "name": "MiniMax-M3",
+      "vendor": "MiniMax",
+      "url": "https://aihot.news/leaderboard/minimax-m-3",
+      "rank": 69,
+      "score": 52.1,
+      "releasedAt": "2026-06-01",
+      "price": {
+        "free": false,
+        "inCny": 2.1,
+        "outCny": 8.4,
+        "inUsd": null,
+        "outUsd": null,
+        "typicalCny": 1.55,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "很便宜"
+      ]
+    },
+    {
       "slug": "beam-1-0",
       "name": "Beam 1.0",
       "vendor": "Reflection",
       "url": "https://aihot.news/leaderboard/beam-1-0",
-      "rank": 67,
-      "score": 52,
+      "rank": 70,
+      "score": 51.2,
       "releasedAt": "2026-10-16",
       "price": {
         "free": true,
@@ -1821,56 +1886,12 @@
       ]
     },
     {
-      "slug": "claude-sonnet-4-6",
-      "name": "Claude Sonnet 4.6",
-      "vendor": "Anthropic",
-      "url": "https://aihot.news/leaderboard/claude-sonnet-4-6",
-      "rank": 68,
-      "score": 51.9,
-      "releasedAt": "2026-02-17",
-      "price": {
-        "free": false,
-        "inCny": 20.02,
-        "outCny": 100.1,
-        "inUsd": 3,
-        "outUsd": 15,
-        "typicalCny": 15.42,
-        "contextTokens": 1000000
-      },
-      "tags": [
-        "超长上下文",
-        "中等价"
-      ]
-    },
-    {
-      "slug": "minimax-m-3",
-      "name": "MiniMax-M3",
-      "vendor": "MiniMax",
-      "url": "https://aihot.news/leaderboard/minimax-m-3",
-      "rank": 69,
-      "score": 51.3,
-      "releasedAt": "2026-06-01",
-      "price": {
-        "free": false,
-        "inCny": 2.1,
-        "outCny": 8.4,
-        "inUsd": null,
-        "outUsd": null,
-        "typicalCny": 1.55,
-        "contextTokens": 1049000
-      },
-      "tags": [
-        "超长上下文",
-        "很便宜"
-      ]
-    },
-    {
       "slug": "kimi-k-2-6",
       "name": "Kimi K2.6",
       "vendor": "Moonshot AI",
       "url": "https://aihot.news/leaderboard/kimi-k-2-6",
-      "rank": 70,
-      "score": 50.4,
+      "rank": 71,
+      "score": 50.1,
       "releasedAt": "2026-04-20",
       "price": {
         "free": false,
@@ -1890,8 +1911,8 @@
       "name": "Kimi K2.7 Code",
       "vendor": "Moonshot AI",
       "url": "https://aihot.news/leaderboard/kimi-k-2-7-code",
-      "rank": 71,
-      "score": 48.8,
+      "rank": 72,
+      "score": 48.4,
       "releasedAt": "2026-06-12",
       "price": {
         "free": false,
@@ -1911,8 +1932,8 @@
       "name": "GLM-5.1",
       "vendor": "Z.ai",
       "url": "https://aihot.news/leaderboard/glm-5-1",
-      "rank": 72,
-      "score": 47.6,
+      "rank": 73,
+      "score": 47.4,
       "releasedAt": "2026-04-07",
       "price": {
         "free": false,
@@ -1928,12 +1949,33 @@
       ]
     },
     {
+      "slug": "gpt-5-4-mini-2026-03-17",
+      "name": "GPT-5.4 Mini 2026-03-17",
+      "vendor": "OpenAI",
+      "url": "https://aihot.news/leaderboard/gpt-5-4-mini-2026-03-17",
+      "rank": 74,
+      "score": 45.9,
+      "releasedAt": "2026-03-17",
+      "price": {
+        "free": false,
+        "inCny": 5.01,
+        "outCny": 30.03,
+        "inUsd": 0.75,
+        "outUsd": 4.5,
+        "typicalCny": 4.36,
+        "contextTokens": 400000
+      },
+      "tags": [
+        "便宜"
+      ]
+    },
+    {
       "slug": "nemotron-3-5-super-vl",
       "name": "Nemotron 3.5 Super VL",
       "vendor": "NVIDIA",
       "url": "https://aihot.news/leaderboard/nemotron-3-5-super-vl",
-      "rank": 73,
-      "score": 47,
+      "rank": 75,
+      "score": 45.4,
       "releasedAt": "2026-10-15",
       "price": {
         "free": false,
@@ -1950,38 +1992,17 @@
       ]
     },
     {
-      "slug": "gpt-5-4-mini-2026-03-17",
-      "name": "GPT-5.4 Mini 2026-03-17",
-      "vendor": "OpenAI",
-      "url": "https://aihot.news/leaderboard/gpt-5-4-mini-2026-03-17",
-      "rank": 74,
-      "score": 46.5,
-      "releasedAt": "2026-03-17",
-      "price": {
-        "free": false,
-        "inCny": 5.01,
-        "outCny": 30.03,
-        "inUsd": 0.75,
-        "outUsd": 4.5,
-        "typicalCny": 4.35,
-        "contextTokens": 400000
-      },
-      "tags": [
-        "便宜"
-      ]
-    },
-    {
       "slug": "grok-4-3",
       "name": "Grok 4.3",
       "vendor": "xAI",
       "url": "https://aihot.news/leaderboard/grok-4-3",
-      "rank": 75,
-      "score": 44.9,
-      "releasedAt": "2026-04-17",
+      "rank": 76,
+      "score": 44.3,
+      "releasedAt": "2026-04-30",
       "price": {
         "free": false,
         "inCny": 8.34,
-        "outCny": 16.68,
+        "outCny": 16.69,
         "inUsd": 1.25,
         "outUsd": 2.5,
         "typicalCny": 4.27,
@@ -1993,34 +2014,12 @@
       ]
     },
     {
-      "slug": "gemini-3-5-flash-lite",
-      "name": "Gemini 3.5 Flash Lite",
-      "vendor": "Google",
-      "url": "https://aihot.news/leaderboard/gemini-3-5-flash-lite",
-      "rank": 76,
-      "score": 44.8,
-      "releasedAt": "2026-07-21",
-      "price": {
-        "free": false,
-        "inCny": 2,
-        "outCny": 16.68,
-        "inUsd": 0.3,
-        "outUsd": 2.5,
-        "typicalCny": 2.21,
-        "contextTokens": 1049000
-      },
-      "tags": [
-        "超长上下文",
-        "便宜"
-      ]
-    },
-    {
       "slug": "solar-pro-4",
       "name": "Solar Pro 4",
-      "vendor": "upstage",
+      "vendor": "Upstage",
       "url": "https://aihot.news/leaderboard/solar-pro-4",
       "rank": 77,
-      "score": 44.3,
+      "score": 44.1,
       "releasedAt": "2026-08-06",
       "price": {
         "free": false,
@@ -2038,12 +2037,34 @@
       ]
     },
     {
+      "slug": "gemini-3-5-flash-lite",
+      "name": "Gemini 3.5 Flash Lite",
+      "vendor": "Google",
+      "url": "https://aihot.news/leaderboard/gemini-3-5-flash-lite",
+      "rank": 78,
+      "score": 43.8,
+      "releasedAt": "2026-07-21",
+      "price": {
+        "free": false,
+        "inCny": 2,
+        "outCny": 16.69,
+        "inUsd": 0.3,
+        "outUsd": 2.5,
+        "typicalCny": 2.21,
+        "contextTokens": 1049000
+      },
+      "tags": [
+        "超长上下文",
+        "便宜"
+      ]
+    },
+    {
       "slug": "inkling",
       "name": "Inkling",
       "vendor": "Thinking Machines Lab",
       "url": "https://aihot.news/leaderboard/inkling",
-      "rank": 78,
-      "score": 43.2,
+      "rank": 79,
+      "score": 42.9,
       "releasedAt": "2026-07-15",
       "price": {
         "free": false,
@@ -2059,31 +2080,12 @@
       ]
     },
     {
-      "slug": "nemotron-3-ultra-550-b-a-55-b",
-      "name": "Nemotron 3 Ultra",
-      "vendor": "NVIDIA",
-      "url": "https://aihot.news/leaderboard/nemotron-3-ultra-550-b-a-55-b",
-      "rank": 79,
-      "score": 42.5,
-      "releasedAt": "2026-06-04",
-      "price": {
-        "free": false,
-        "inCny": null,
-        "outCny": null,
-        "inUsd": null,
-        "outUsd": null,
-        "typicalCny": null,
-        "contextTokens": null
-      },
-      "tags": []
-    },
-    {
       "slug": "inkling-small",
       "name": "Inkling-Small",
       "vendor": "Thinking Machines Lab",
       "url": "https://aihot.news/leaderboard/inkling-small",
       "rank": 80,
-      "score": 41.6,
+      "score": 42.1,
       "releasedAt": "2026-07-30",
       "price": {
         "free": false,
@@ -2099,11 +2101,30 @@
       ]
     },
     {
+      "slug": "nemotron-3-ultra-550-b-a-55-b",
+      "name": "Nemotron 3 Ultra",
+      "vendor": "NVIDIA",
+      "url": "https://aihot.news/leaderboard/nemotron-3-ultra-550-b-a-55-b",
+      "rank": 81,
+      "score": 42,
+      "releasedAt": "2026-06-04",
+      "price": {
+        "free": false,
+        "inCny": null,
+        "outCny": null,
+        "inUsd": null,
+        "outUsd": null,
+        "typicalCny": null,
+        "contextTokens": null
+      },
+      "tags": []
+    },
+    {
       "slug": "minimax-m-2-7",
       "name": "MiniMax M 2.7",
       "vendor": "MiniMax",
       "url": "https://aihot.news/leaderboard/minimax-m-2-7",
-      "rank": 81,
+      "rank": 82,
       "score": 40.2,
       "releasedAt": "2026-03-18",
       "price": {
@@ -2124,8 +2145,8 @@
       "name": "Muse Glimmer",
       "vendor": "Meta",
       "url": "https://aihot.news/leaderboard/muse-glimmer",
-      "rank": 82,
-      "score": 39.3,
+      "rank": 83,
+      "score": 39.1,
       "releasedAt": "2026-08-10",
       "price": {
         "free": false,
@@ -2143,8 +2164,8 @@
       "name": "Gemma 4 31 B",
       "vendor": "Google",
       "url": "https://aihot.news/leaderboard/gemma-4-31-b",
-      "rank": 83,
-      "score": 37.5,
+      "rank": 84,
+      "score": 36.5,
       "releasedAt": "2026-04-02",
       "price": {
         "free": true,
@@ -2164,8 +2185,8 @@
       "name": "Gemma 4 26 B A 4 B",
       "vendor": "Google",
       "url": "https://aihot.news/leaderboard/gemma-4-26-b-a-4-b",
-      "rank": 84,
-      "score": 34.6,
+      "rank": 85,
+      "score": 34.1,
       "releasedAt": "2026-04-02",
       "price": {
         "free": false,
@@ -2185,8 +2206,8 @@
       "name": "Claude Haiku 4.5 20251001",
       "vendor": "Anthropic",
       "url": "https://aihot.news/leaderboard/claude-haiku-4-5-20251001",
-      "rank": 85,
-      "score": 34,
+      "rank": 86,
+      "score": 33.6,
       "releasedAt": "2025-10-15",
       "price": {
         "free": false,
@@ -2206,13 +2227,13 @@
       "name": "Mistral Medium 3.5",
       "vendor": "Mistral AI",
       "url": "https://aihot.news/leaderboard/mistral-medium-3-5",
-      "rank": 86,
-      "score": 33.3,
+      "rank": 87,
+      "score": 32.5,
       "releasedAt": "2026-04-29",
       "price": {
         "free": false,
         "inCny": 10.01,
-        "outCny": 50.05,
+        "outCny": 50.06,
         "inUsd": 1.5,
         "outUsd": 7.5,
         "typicalCny": 7.71,
@@ -2227,8 +2248,8 @@
       "name": "Gemini 3.1 Flash Lite Preview",
       "vendor": "Google",
       "url": "https://aihot.news/leaderboard/gemini-3-1-flash-lite-preview",
-      "rank": 87,
-      "score": 32.2,
+      "rank": 88,
+      "score": 31.1,
       "releasedAt": "2026-03-03",
       "price": {
         "free": false,
@@ -2249,8 +2270,8 @@
       "name": "GPT-oss-120b",
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-oss-120-b",
-      "rank": 88,
-      "score": 23.6,
+      "rank": 89,
+      "score": 25,
       "releasedAt": "2025-08-05",
       "price": {
         "free": false,
