@@ -1,11 +1,27 @@
 {
-  "updatedAt": "2026-12-13T14:16:00+08:00",
-  "fetchedAt": "2026-12-13T13:16:42.910Z",
+  "updatedAt": "2026-12-14T20:05:00+08:00",
+  "fetchedAt": "2026-12-14T13:56:29.871Z",
   "sources": {
     "leaderboard": "https://aihot.news/leaderboard.md",
     "prices": "https://aihot.news/leaderboard/prices.md"
   },
   "vendors": [
+    {
+      "name": "OpenAI",
+      "count": 12,
+      "best": {
+        "slug": "gpt-6-3-astra",
+        "name": "GPT-6.3 Astra",
+        "score": 77.4,
+        "rank": 1,
+        "typicalCny": 39.28
+      },
+      "newest": {
+        "slug": "gpt-6-3-astra",
+        "name": "GPT-6.3 Astra",
+        "releasedAt": "2026-12-11"
+      }
+    },
     {
       "name": "Anthropic",
       "count": 10,
@@ -13,29 +29,13 @@
         "slug": "claude-fable-5-2",
         "name": "Claude Fable 5.2",
         "score": 76.9,
-        "rank": 1,
+        "rank": 2,
         "typicalCny": 38.35
       },
       "newest": {
         "slug": "claude-fable-5-2",
         "name": "Claude Fable 5.2",
         "releasedAt": "2026-11-09"
-      }
-    },
-    {
-      "name": "OpenAI",
-      "count": 12,
-      "best": {
-        "slug": "gpt-6-3-astra",
-        "name": "GPT-6.3 Astra",
-        "score": 76.2,
-        "rank": 2,
-        "typicalCny": 39.28
-      },
-      "newest": {
-        "slug": "gpt-6-3-astra",
-        "name": "GPT-6.3 Astra",
-        "releasedAt": "2026-12-11"
       }
     },
     {
@@ -140,7 +140,7 @@
       "best": {
         "slug": "glm-5-4",
         "name": "GLM-5.4",
-        "score": 65.9,
+        "score": 66,
         "rank": 25,
         "typicalCny": 5.8
       },
@@ -281,21 +281,21 @@
   ],
   "models": [
     {
-      "slug": "claude-fable-5-2",
-      "name": "Claude Fable 5.2",
-      "vendor": "Anthropic",
-      "url": "https://aihot.news/leaderboard/claude-fable-5-2",
+      "slug": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "url": "https://aihot.news/leaderboard/gpt-6-3-astra",
       "rank": 1,
-      "score": 76.9,
-      "releasedAt": "2026-11-09",
+      "score": 77.4,
+      "releasedAt": "2026-12-11",
       "price": {
         "free": false,
         "inCny": 53.44,
         "outCny": 267.22,
         "inUsd": 8,
         "outUsd": 40,
-        "typicalCny": 38.35,
-        "contextTokens": 1000000
+        "typicalCny": 39.28,
+        "contextTokens": 1050000
       },
       "tags": [
         "第一梯队",
@@ -306,21 +306,21 @@
       ]
     },
     {
-      "slug": "gpt-6-3-astra",
-      "name": "GPT-6.3 Astra",
-      "vendor": "OpenAI",
-      "url": "https://aihot.news/leaderboard/gpt-6-3-astra",
+      "slug": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "vendor": "Anthropic",
+      "url": "https://aihot.news/leaderboard/claude-fable-5-2",
       "rank": 2,
-      "score": 76.2,
-      "releasedAt": "2026-12-11",
+      "score": 76.9,
+      "releasedAt": "2026-11-09",
       "price": {
         "free": false,
         "inCny": 53.44,
         "outCny": 267.22,
         "inUsd": 8,
         "outUsd": 40,
-        "typicalCny": 39.28,
-        "contextTokens": 1050000
+        "typicalCny": 38.35,
+        "contextTokens": 1000000
       },
       "tags": [
         "第一梯队",
@@ -430,7 +430,7 @@
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-6-astra",
       "rank": 7,
-      "score": 72.1,
+      "score": 72.2,
       "releasedAt": "2026-09-03",
       "price": {
         "free": false,
@@ -499,7 +499,7 @@
       "vendor": "Google",
       "url": "https://aihot.news/leaderboard/gemini-4-hydrogen",
       "rank": 10,
-      "score": 71.3,
+      "score": 71.4,
       "releasedAt": "2026-11-12",
       "price": {
         "free": false,
@@ -544,7 +544,7 @@
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-6-1-sol",
       "rank": 12,
-      "score": 70.9,
+      "score": 71,
       "releasedAt": "2026-09-29",
       "price": {
         "free": false,
@@ -839,7 +839,7 @@
       "vendor": "Z.ai",
       "url": "https://aihot.news/leaderboard/glm-5-4",
       "rank": 25,
-      "score": 65.9,
+      "score": 66,
       "releasedAt": "2026-12-02",
       "price": {
         "free": false,
@@ -1356,7 +1356,7 @@
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-6-luna",
       "rank": 48,
-      "score": 60.2,
+      "score": 60.3,
       "releasedAt": "2026-09-22",
       "price": {
         "free": false,
