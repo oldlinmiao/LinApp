@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19T08:05:00+08:00",
-  "fetchedAt": "2026-12-19T04:59:36.839Z",
+  "updatedAt": "2026-12-20T09:18:00+08:00",
+  "fetchedAt": "2026-12-20T04:50:38.154Z",
   "sources": {
     "leaderboard": "https://aihot.news/leaderboard.md",
     "prices": "https://aihot.news/leaderboard/prices.md"
@@ -71,35 +71,35 @@
       }
     },
     {
-      "name": "Alibaba",
-      "count": 7,
-      "best": {
-        "slug": "qwen-4-max",
-        "name": "Qwen4 Max",
-        "score": 67.9,
-        "rank": 18,
-        "typicalCny": 5.35
-      },
-      "newest": {
-        "slug": "qwen-4-35-b-a-3-b",
-        "name": "Qwen4 35B A3B",
-        "releasedAt": "2026-12-04"
-      }
-    },
-    {
       "name": "Moonshot AI",
       "count": 3,
       "best": {
         "slug": "kimi-k-3-1-pro",
         "name": "Kimi K3.1 Pro",
         "score": 67.9,
-        "rank": 19,
+        "rank": 18,
         "typicalCny": 10.31
       },
       "newest": {
         "slug": "kimi-k-3-1-pro",
         "name": "Kimi K3.1 Pro",
         "releasedAt": "2026-10-23"
+      }
+    },
+    {
+      "name": "Alibaba",
+      "count": 7,
+      "best": {
+        "slug": "qwen-4-max",
+        "name": "Qwen4 Max",
+        "score": 67.9,
+        "rank": 19,
+        "typicalCny": 5.35
+      },
+      "newest": {
+        "slug": "qwen-4-35-b-a-3-b",
+        "name": "Qwen4 35B A3B",
+        "releasedAt": "2026-12-04"
       }
     },
     {
@@ -253,7 +253,7 @@
         "slug": "mimo-v-2-6-pro",
         "name": "MiMo-V2.6-Pro",
         "score": 62.4,
-        "rank": 46,
+        "rank": 47,
         "typicalCny": 1.22
       },
       "newest": {
@@ -284,7 +284,7 @@
       "best": {
         "slug": "ernie-5-5-flash-preview",
         "name": "ERNIE-5.5-Flash-Preview",
-        "score": 62.2,
+        "score": 62.1,
         "rank": 49,
         "typicalCny": 1.34
       },
@@ -721,34 +721,11 @@
       ]
     },
     {
-      "slug": "qwen-4-max",
-      "name": "Qwen4 Max",
-      "vendor": "Alibaba",
-      "url": "https://aihot.news/leaderboard/qwen-4-max",
-      "rank": 18,
-      "score": 67.9,
-      "releasedAt": "2026-11-16",
-      "price": {
-        "free": false,
-        "inCny": 10,
-        "outCny": 30,
-        "inUsd": null,
-        "outUsd": null,
-        "typicalCny": 5.35,
-        "contextTokens": 1000000
-      },
-      "tags": [
-        "超长上下文",
-        "便宜",
-        "厂商最强"
-      ]
-    },
-    {
       "slug": "kimi-k-3-1-pro",
       "name": "Kimi K3.1 Pro",
       "vendor": "Moonshot AI",
       "url": "https://aihot.news/leaderboard/kimi-k-3-1-pro",
-      "rank": 19,
+      "rank": 18,
       "score": 67.9,
       "releasedAt": "2026-10-23",
       "price": {
@@ -765,6 +742,29 @@
         "中等价",
         "厂商最强",
         "最新发布"
+      ]
+    },
+    {
+      "slug": "qwen-4-max",
+      "name": "Qwen4 Max",
+      "vendor": "Alibaba",
+      "url": "https://aihot.news/leaderboard/qwen-4-max",
+      "rank": 19,
+      "score": 67.9,
+      "releasedAt": "2026-11-16",
+      "price": {
+        "free": false,
+        "inCny": 10,
+        "outCny": 30,
+        "inUsd": null,
+        "outUsd": null,
+        "typicalCny": 5.35,
+        "contextTokens": 1000000
+      },
+      "tags": [
+        "超长上下文",
+        "便宜",
+        "厂商最强"
       ]
     },
     {
@@ -1117,7 +1117,7 @@
       "vendor": "Meta",
       "url": "https://aihot.news/leaderboard/muse-ember",
       "rank": 35,
-      "score": 64.1,
+      "score": 64,
       "releasedAt": "2026-11-09",
       "price": {
         "free": false,
@@ -1356,11 +1356,32 @@
       ]
     },
     {
+      "slug": "grok-4-6",
+      "name": "Grok 4.6",
+      "vendor": "xAI",
+      "url": "https://aihot.news/leaderboard/grok-4-6",
+      "rank": 46,
+      "score": 62.4,
+      "releasedAt": "2026-08-12",
+      "price": {
+        "free": false,
+        "inCny": 13.41,
+        "outCny": 40.22,
+        "inUsd": 2,
+        "outUsd": 6,
+        "typicalCny": 9.05,
+        "contextTokens": 500000
+      },
+      "tags": [
+        "便宜"
+      ]
+    },
+    {
       "slug": "mimo-v-2-6-pro",
       "name": "MiMo-V2.6-Pro",
       "vendor": "Xiaomi",
       "url": "https://aihot.news/leaderboard/mimo-v-2-6-pro",
-      "rank": 46,
+      "rank": 47,
       "score": 62.4,
       "releasedAt": "2026-09-21",
       "price": {
@@ -1377,27 +1398,6 @@
         "很便宜",
         "厂商最强",
         "最新发布"
-      ]
-    },
-    {
-      "slug": "grok-4-6",
-      "name": "Grok 4.6",
-      "vendor": "xAI",
-      "url": "https://aihot.news/leaderboard/grok-4-6",
-      "rank": 47,
-      "score": 62.4,
-      "releasedAt": "2026-08-12",
-      "price": {
-        "free": false,
-        "inCny": 13.41,
-        "outCny": 40.22,
-        "inUsd": 2,
-        "outUsd": 6,
-        "typicalCny": 9.05,
-        "contextTokens": 500000
-      },
-      "tags": [
-        "便宜"
       ]
     },
     {
@@ -1430,7 +1430,7 @@
       "vendor": "Baidu",
       "url": "https://aihot.news/leaderboard/ernie-5-5-flash-preview",
       "rank": 49,
-      "score": 62.2,
+      "score": 62.1,
       "releasedAt": "2026-11-23",
       "price": {
         "free": false,
@@ -1514,33 +1514,11 @@
       ]
     },
     {
-      "slug": "gpt-6-luna",
-      "name": "GPT-6 Luna",
-      "vendor": "OpenAI",
-      "url": "https://aihot.news/leaderboard/gpt-6-luna",
-      "rank": 53,
-      "score": 60.3,
-      "releasedAt": "2026-09-22",
-      "price": {
-        "free": false,
-        "inCny": 0.67,
-        "outCny": 3.35,
-        "inUsd": 0.1,
-        "outUsd": 0.5,
-        "typicalCny": 0.52,
-        "contextTokens": 1050000
-      },
-      "tags": [
-        "超长上下文",
-        "很便宜"
-      ]
-    },
-    {
       "slug": "deepseek-v-4-pro-20260813",
       "name": "DeepSeek V4 Pro 0813",
       "vendor": "DeepSeek",
       "url": "https://aihot.news/leaderboard/deepseek-v-4-pro-20260813",
-      "rank": 54,
+      "rank": 53,
       "score": 60.3,
       "releasedAt": "2026-08-13",
       "price": {
@@ -1555,6 +1533,28 @@
       "tags": [
         "超长上下文",
         "便宜"
+      ]
+    },
+    {
+      "slug": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "url": "https://aihot.news/leaderboard/gpt-6-luna",
+      "rank": 54,
+      "score": 60.3,
+      "releasedAt": "2026-09-22",
+      "price": {
+        "free": false,
+        "inCny": 0.67,
+        "outCny": 3.35,
+        "inUsd": 0.1,
+        "outUsd": 0.5,
+        "typicalCny": 0.52,
+        "contextTokens": 1050000
+      },
+      "tags": [
+        "超长上下文",
+        "很便宜"
       ]
     },
     {
@@ -1805,7 +1805,7 @@
       "vendor": "Meta",
       "url": "https://aihot.news/leaderboard/muse-spark-open",
       "rank": 66,
-      "score": 56.8,
+      "score": 56.7,
       "releasedAt": "2026-10-15",
       "price": {
         "free": false,
@@ -2152,15 +2152,15 @@
       "releasedAt": "2026-07-30",
       "price": {
         "free": false,
-        "inCny": 2.01,
-        "outCny": 8.04,
-        "inUsd": 0.3,
-        "outUsd": 1.2,
-        "typicalCny": 1.49,
+        "inCny": 3.89,
+        "outCny": 9.65,
+        "inUsd": 0.58,
+        "outUsd": 1.44,
+        "typicalCny": 2.29,
         "contextTokens": 524000
       },
       "tags": [
-        "很便宜"
+        "便宜"
       ]
     },
     {
@@ -2275,7 +2275,7 @@
       "vendor": "OpenAI",
       "url": "https://aihot.news/leaderboard/gpt-oss-120-b",
       "rank": 88,
-      "score": 20.5,
+      "score": 20.4,
       "releasedAt": "2025-08-05",
       "price": {
         "free": false,
